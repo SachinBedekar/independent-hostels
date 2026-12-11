@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Hostels UK | From first light to lights out</title>
+<meta name="claude:search" content="Concept B of an Independent Hostels UK homepage redesign. The sky changes from dawn to a starry night as you scroll, with a clock that follows a day of walking, arriving and sleeping in a hostel. Arch-shaped photos, serif type, offers that reveal photos on hover.">
+<meta name="description" content="Book direct with the UK's largest network of bunkhouses, hostels and camping barns.">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#15203B;--fg2:rgba(21,32,59,.72);--line:rgba(21,32,59,.2);--glow:#FF8A3D;--serif:"Fraunces",Georgia,serif;--sans:"Albert Sans",system-ui,sans-serif;--gut:clamp(18px,4vw,60px);--max:1320px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--sans);color:var(--fg);background:#7FB3E0;overflow-x:clip;transition:color .6s}
+body.dark{--fg:#F3F0FF;--fg2:rgba(243,240,255,.74);--line:rgba(243,240,255,.22)}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sky{position:fixed;inset:0;z-index:-3}
+#stars{position:fixed;inset:0;z-index:-2;width:100%;height:100%;opacity:0;pointer-events:none}
+.hills{position:fixed;left:0;right:0;bottom:0;z-index:-1;width:100%;height:22vh;opacity:.85;pointer-events:none}
+.stamp{display:flex;align-items:center;gap:14px;font:600 15px var(--sans);color:var(--fg2);margin-bottom:22px}
+.stamp time{font:500 italic 22px var(--serif);color:var(--fg)}
+.stamp::after{content:"";flex:0 0 60px;height:1px;background:var(--line)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+h2{font-size:clamp(46px,6.4vw,104px);line-height:.95;max-width:14ch;text-wrap:balance}
+h2 em,h1 em{font-style:italic;font-weight:300}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--fg2);max-width:46ch}
+.arch{border-radius:999px 999px 6px 6px;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px var(--sans);padding:16px 24px;border-radius:6px;border:0;cursor:pointer;text-decoration:none;background:var(--fg);color:var(--bgc,#fff);transition:transform .2s}
+body.dark .btn{color:#10142B}
+.btn:hover{transform:translateY(-2px)}
+.btn-glow{background:var(--glow);color:#1A0F08}
+body.dark .btn-glow{color:#1A0F08}
+section{position:relative;padding:clamp(90px,12vw,170px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gut);transition:background .4s}
+.top.scrolled{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+body.dark .top.scrolled{background:rgba(8,10,30,.35)}
+.top img{height:36px;transition:filter .6s}
+body.dark .top img{filter:brightness(0) invert(1)}
+.top nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:820px){.top nav a:not(.keep){display:none}}
+
+/* clock */
+.clock{position:fixed;right:var(--gut);bottom:28px;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:8px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+body.dark .clock{background:rgba(10,14,40,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.clock svg{width:64px;height:36px;overflow:visible}
+.clock b{display:block;font:400 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+.clock small{display:block;font-size:12.5px;color:var(--fg2);margin-top:3px}
+@media (max-width:640px){.clock{bottom:72px;right:12px;padding:8px 10px}.clock b{font-size:22px}.clock svg{width:44px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<svg class="hills" id="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+  <path id="h1" d="M0 140 C140 90 230 60 330 92 S520 30 640 74 S860 150 990 96 S1240 40 1440 110 V300 H0Z"/>
+  <path id="h2" d="M0 190 C160 150 300 170 430 140 S700 190 860 150 S1150 120 1300 170 S1400 180 1440 176 V300 H0Z"/>
+  <path id="h3" d="M0 250 C200 220 360 240 520 226 S860 260 1040 236 S1320 230 1440 248 V300 H0Z"/>
+</svg>
+
+<header class="top">
+  <a href="#dawn" aria-label="Independent Hostels UK, home"><img src="img/logo.svg" alt="Independent Hostels UK" width="140" height="36"></a>
+  <nav aria-label="Main"><a href="#trail">Trails</a><a href="#arrive">Where to stay</a><a href="#deals">Offers</a><a href="#places">Places</a><a href="#table">Group hire</a><a class="keep" href="https://independenthostels.co.uk/buy-independent-hostel-guide/">The 2027 guide</a></nav>
+</header>
+
+<div class="clock" aria-hidden="true">
+  <svg viewBox="0 0 64 36"><path d="M2 34 A30 30 0 0 1 62 34" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 4"/><circle id="orb" cx="2" cy="34" r="6" fill="#FFC94D"/></svg>
+  <div><b id="clockT">06:00</b><small id="clockL">First light</small></div>
+</div>
+
+<main>
+<!-- 06:00 -->
+<style>
+.dawn{min-height:100svh;display:flex;align-items:center;padding-top:120px}
+.dawn-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,90px);align-items:center}
+.dawn h1{font-size:clamp(58px,8.4vw,148px);line-height:.92;margin-bottom:28px}
+.search{display:flex;max-width:540px;background:#fff;border-radius:8px;padding:6px;margin-top:30px;box-shadow:0 20px 50px -24px rgba(21,32,59,.5)}
+.search input{flex:1;border:0;background:none;font:500 17px var(--sans);padding:0 16px;color:#15203B}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--glow)}
+.search .btn{background:#15203B;color:#fff}
+.nations{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;font-weight:600}
+.nations a{text-underline-offset:5px}
+.dawn .arch{aspect-ratio:3/4.2;box-shadow:0 40px 80px -40px rgba(21,32,59,.6)}
+.dawn .arch img{animation:sun 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sun{from{transform:scale(1.12) translateY(20px);opacity:.2}to{transform:none;opacity:1}}
+.badge{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg2);margin-top:26px}
+.badge img{width:32px;background:#fff;border-radius:4px;padding:2px}
+@media (max-width:820px){.dawn{padding-top:90px}.dawn-grid{grid-template-columns:1fr}.dawn .arch{width:62%;max-width:260px;aspect-ratio:3/3.6;justify-self:start;order:-1}}
+</style>
+<section class="dawn" id="dawn" data-time="6" data-label="First light">
+  <div class="wrap dawn-grid">
+    <div>
+      <p class="stamp"><time>06:00</time>First light</p>
+      <h1>Every good day out ends <em>in a bunk.</em></h1>
+      <p class="lede">Book direct with the UK's largest network of bunkhouses, hostels and camping barns. Scroll to follow a day, from the first step to lights out.</p>
+      <form class="search" role="search" action="https://independenthostels.co.uk/" method="get">
+        <label class="sr" for="q">Where do you want to go?</label>
+        <input id="q" name="s" type="search" placeholder="Where do you want to go?" autocomplete="off">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="nations">
+        <a href="https://independenthostels.co.uk/england-bunkhouses-campingbarns-bunkbarns-hostels/">England</a><a href="https://independenthostels.co.uk/wales-welsh-bunkhouses-camping-barns-hostels/">Wales</a><a href="https://independenthostels.co.uk/scotland-scottish-bunkhouses-hostels-bothies/">Scotland</a><a href="https://independenthostels.co.uk/isle-of-man-bunkhouses-camping-barns-hostels/">Isle of Man</a><a href="https://independenthostels.co.uk/jersey-channel-islands-bunkhouses-camping-barns-hostels/">Channel Islands</a><a href="https://independenthostels.co.uk/northern-ireland-bunkhouses-hostels/">Northern Ireland</a>
+      </div>
+      <p class="badge"><img src="img/bestbuy.png" alt="" width="32" height="31">Rated a Best Buy by Ethical Consumer</p>
+    </div>
+    <div class="arch"><img src="img/hero-llanberis.webp" alt="A walker on the Llanberis Path above a lake in Eryri" fetchpriority="high"></div>
+  </div>
+</section>
+
+<!-- 09:30 -->
+<style>
+.trail-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,5vw,90px);align-items:start}
+.trail-grid .arch{aspect-ratio:3/4;position:sticky;top:110px}
+.feat{list-style:none;margin:34px 0 40px;border-top:1px solid var(--line)}
+.feat a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 clamp(28px,3vw,46px)/1.05 var(--serif)}
+.feat a span{font:600 14px var(--sans);color:var(--fg2);white-space:nowrap;transition:transform .3s}
+.feat a:hover{font-style:italic}
+.feat a:hover span{transform:translateX(6px)}
+.tfind{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.tfind input{font:500 17px var(--sans);padding:14px 18px;border-radius:8px;border:0;background:rgba(255,255,255,.6);color:#15203B;width:min(360px,100%)}
+.tfind input:focus{outline:3px solid var(--glow)}
+.tfind output{font-size:15px;color:var(--fg2)}
+.tlist{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;font-size:17px}
+.tlist li{display:inline}
+.tlist li:not(:last-child)::after{content:"/";margin:0 12px;color:var(--fg2)}
+.tlist li[hidden]{display:none}
+.tlist a{text-decoration:none}
+.tlist a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:820px){.trail-grid{grid-template-columns:1fr}.trail-grid .arch{position:static;max-width:320px}}
+</style>
+<section id="trail" data-time="9.5" data-label="On the trail">
+  <div class="wrap trail-grid">
+    <div class="arch"><img src="img/trails.webp" alt="A cyclist and a walker on a moorland track" loading="lazy"></div>
+    <div>
+      <p class="stamp"><time>09:30</time>On the trail</p>
+      <h2>Walk it end to end. <em>Sleep at every stage.</em></h2>
+      <ul class="feat" id="feat"></ul>
+      <div class="tfind"><label class="sr" for="tq">Find a trail</label><input id="tq" type="search" placeholder="Find one of 58 routes" autocomplete="off"><output id="tc" aria-live="polite"></output></div>
+      <ul class="tlist" id="tlist"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15:00 -->
+<style>
+.arrive-head{display:flex;justify-content:space-between;align-items:end;gap:28px 60px;flex-wrap:wrap;margin-bottom:48px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);margin-bottom:clamp(56px,7vw,96px)}
+.three a{text-decoration:none;display:block}
+.three .arch{aspect-ratio:3/4}
+.three .arch img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.three a:hover .arch img{transform:scale(1.05)}
+.three h3{font:400 clamp(32px,3.2vw,50px)/1 var(--serif);margin:20px 0 6px}
+.three p{color:var(--fg2);font-size:16px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 20px;margin:0 calc(var(--gut)*-1);scrollbar-width:thin}
+.strip a{flex:0 0 clamp(220px,22vw,280px);scroll-snap-align:start;text-decoration:none}
+.strip .arch{aspect-ratio:4/5}
+.strip strong{display:block;font:400 26px/1.1 var(--serif);margin-top:14px}
+.strip span{display:block;font-size:15px;color:var(--fg2);margin-top:4px}
+.strip-ctl{display:flex;gap:8px}
+.strip-ctl button{width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px;color:var(--fg)}
+.strip-ctl button:hover{background:var(--fg);color:#fff}
+@media (max-width:820px){.three{grid-template-columns:1fr}.three .arch{aspect-ratio:4/3;border-radius:160px 160px 6px 6px}}
+</style>
+<section id="arrive" data-time="15" data-label="Arriving">
+  <div class="wrap">
+    <div class="arrive-head">
+      <div><p class="stamp"><time>15:00</time>Boots off</p><h2>Somewhere warm <em>at the end of it.</em></h2></div>
+      <p class="lede">Every hostel in the network is independently run by people who know their valley, coast or city. No two are alike.</p>
+    </div>
+    <div class="three">
+      <a href="https://independenthostels.co.uk/england-bunkhouses-campingbarns-bunkbarns-hostels/"><div class="arch"><img src="img/n-thornbridge.webp" alt="Thornbridge Outdoors, Peak District" loading="lazy"></div><h3>England</h3><p>Lakes, Peaks, Dales and every stretch of coast.</p></a>
+      <a href="https://independenthostels.co.uk/wales-welsh-bunkhouses-camping-barns-hostels/"><div class="arch"><img src="img/o-dalefort.webp" alt="Dale Fort on the Pembrokeshire coast" loading="lazy"></div><h3>Wales</h3><p>Bunkhouses under Eryri, cliff-top centres in Pembrokeshire.</p></a>
+      <a href="https://independenthostels.co.uk/scotland-scottish-bunkhouses-hostels-bothies/"><div class="arch"><img src="img/n-ardentinny-ext.webp" alt="Ardentinny Outdoor Centre beside Loch Long" loading="lazy"></div><h3>Scotland</h3><p>Lochside centres, bothies and the West Highland Way.</p></a>
+    </div>
+    <div class="arrive-head" style="margin-bottom:28px">
+      <h3 style="font:400 clamp(30px,3vw,46px)/1 var(--serif)">Ways to stay</h3>
+      <div class="strip-ctl"><button type="button" id="sp" aria-label="Scroll back">&#8592;</button><button type="button" id="sn" aria-label="Scroll on">&#8594;</button></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<!-- 18:30 -->
+<style>
+.deals-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.18);padding:4px;border-radius:8px}
+.seg button{border:0;background:none;font:600 14.5px var(--sans);color:var(--fg);padding:10px 14px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#15203B}
+.rows{list-style:none;border-top:1px solid var(--line)}
+.rows li[hidden]{display:none}
+.rows a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.rows .h{font-weight:600;font-size:15px;color:var(--fg2)}
+.rows .t{font:400 clamp(22px,2.2vw,32px)/1.1 var(--serif)}
+.rows .k{font-size:13.5px;font-weight:700;padding:7px 10px;border-radius:5px;white-space:nowrap}
+.k-offer{background:var(--glow);color:#1A0F08}.k-late{background:#FFD45C;color:#1A0F08}
+.rows a:hover .t{font-style:italic}
+.rows .m{display:none}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/5;border-radius:150px 150px 6px 6px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .3s;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px),(hover:none){.rows a{grid-template-columns:72px 1fr;gap:6px 14px}.rows .m{display:block;grid-row:span 3;width:72px;height:90px;border-radius:36px 36px 4px 4px;object-fit:cover}.rows .k{justify-self:start}.peek{display:none}}
+</style>
+<section id="deals" data-time="18.5" data-label="Golden hour">
+  <div class="wrap">
+    <div class="deals-head">
+      <div><p class="stamp"><time>18:30</time>Golden hour</p><h2>Offers and <em>last-minute beds.</em></h2></div>
+      <div class="seg" role="group" aria-label="Filter offers"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="offer" aria-pressed="false">Special offers</button><button type="button" data-f="late" aria-pressed="false">Late availability</button></div>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
+  </div>
+</section>
+
+<!-- 20:00 -->
+<style>
+.table-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:center}
+.table-grid .arch{aspect-ratio:1/1.1}
+.count{margin:30px 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.count label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.count output{font:300 clamp(64px,7vw,104px)/1 var(--serif)}
+.count input{width:100%;accent-color:var(--glow);height:30px;margin:10px 0}
+.count p{color:var(--fg2);min-height:3.2em}
+.steps{list-style:none;display:grid;gap:10px;margin-bottom:30px}
+.steps li{display:flex;gap:14px;align-items:baseline}
+.steps b{font:italic 400 26px var(--serif);color:var(--glow)}
+@media (max-width:820px){.table-grid{grid-template-columns:1fr}}
+</style>
+<section id="table" data-time="20" data-label="Round the table">
+  <div class="wrap table-grid">
+    <div class="arch"><img src="img/whole-hire.webp" alt="A big group sharing dinner at a long table in a hostel" loading="lazy"></div>
+    <div>
+      <p class="stamp"><time>20:00</time>Round the big table</p>
+      <h2>Bring everyone. <em>Book the whole place.</em></h2>
+      <div class="count">
+        <label for="gs">How many of you? <output id="go" for="gs">24</output></label>
+        <input id="gs" type="range" min="2" max="200" step="1" value="24">
+        <p id="gt"></p>
+      </div>
+      <ol class="steps"><li><b>1</b>Filter by your group's size, region and needs.</li><li><b>2</b>Explore the venues that match.</li><li><b>3</b>Enquire once to reach them all, then let them contact you.</li></ol>
+      <a class="btn btn-glow" href="https://independenthostels.co.uk/group-accommodation/">Start a group enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLACES TO VISIT + BOOKING (shared) ================= -->
+<style>
+.xp,.xbk,.xbook-fab{--xbg:#fff;--xfg:#121A33;--xfg2:#56607A;--xline:rgba(18,26,51,.14);--xa:#E1251B;--xa-fg:#fff;--xsoft:#F1F3F7;--xd:inherit;--xr:4px;
+}
+.xp{background:var(--xbg);color:var(--xfg);padding:clamp(80px,10vw,140px) 0;position:relative}
+.xp .xw{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,60px)}
+.xp-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-bottom:34px}
+.xp-head h2{font-family:var(--xd);margin:0}
+.xp-head p{max-width:44ch;color:var(--xfg2);font-size:18px}
+.xp-f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.xp-f button{border:0;cursor:pointer;padding:11px 15px;border-radius:var(--xr);background:var(--xsoft);color:var(--xfg);font:600 14.5px/1 inherit;font-family:inherit}
+.xp-f button[aria-pressed=true]{background:var(--xfg);color:var(--xbg)}
+.xp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.xp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--xline)}
+.xp-list li[hidden]{display:none}
+.xp-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:15px 4px;border-bottom:1px solid var(--xline);cursor:pointer;font-family:var(--xd);font-size:clamp(24px,2.4vw,34px);line-height:1.05;transition:color .2s,padding .25s}
+.xp-list button span{font:600 13px/1 system-ui,sans-serif;color:var(--xfg2);white-space:nowrap}
+.xp-list button:hover{padding-left:10px}
+.xp-list button[aria-current=true]{color:var(--xa)}
+.xp-list button:focus-visible{outline:3px solid var(--xa);outline-offset:2px}
+.xp-card{position:sticky;top:100px;border-radius:var(--xr);overflow:hidden;background:var(--xsoft)}
+.xp-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.xp-img img{width:100%;height:100%;object-fit:cover;display:block;animation:xpin .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes xpin{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.xp-img b{position:absolute;left:20px;bottom:16px;color:#fff;font-family:var(--xd);font-size:clamp(34px,4vw,60px);line-height:.95;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.xp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55));pointer-events:none}
+.xp-img b{z-index:1}
+.xp-body{padding:22px 24px 24px}
+.xp-body p{margin:0 0 14px;color:var(--xfg2);max-width:60ch}
+.xp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding:0;list-style:none}
+.xp-tags li{font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:var(--xr);background:var(--xbg);color:var(--xfg)}
+.xp-near{font-size:14.5px;margin:0 0 18px}
+.xp-near strong{display:block;margin-bottom:4px}
+.xp-act{display:flex;gap:10px;flex-wrap:wrap}
+.xb{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px/1 system-ui,sans-serif;font-family:inherit;padding:15px 20px;border-radius:var(--xr);text-decoration:none;background:var(--xa);color:var(--xa-fg);transition:filter .15s}
+.xb:hover{filter:brightness(1.08)}
+.xb-l{background:transparent;color:var(--xfg);box-shadow:inset 0 0 0 2px currentColor}
+@media (max-width:900px){.xp-g{grid-template-columns:1fr}.xp-card{position:static;order:-1}}
+
+/* floating book button */
+.xbook-fab{position:fixed;left:14px;bottom:14px;z-index:89;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+@media (max-width:560px){.xbook-fab{bottom:66px}}
+
+/* booking drawer */
+.xbk{position:fixed;inset:0;z-index:120;display:none}
+.xbk.on{display:block}
+.xbk-veil{position:absolute;inset:0;background:rgba(8,12,24,.55);backdrop-filter:blur(3px);animation:xf .3s both}
+@keyframes xf{from{opacity:0}}
+.xbk-p{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;color:#121A33;display:flex;flex-direction:column;animation:xs .45s cubic-bezier(.2,.7,.2,1) both;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes xs{from{transform:translateX(100%)}}
+.xbk-top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #E3E7EF}
+.xbk-top h2{font:800 22px/1.1 system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.xbk-x{border:0;background:#F1F3F7;width:44px;height:44px;border-radius:6px;cursor:pointer;font-size:22px;color:#121A33}
+.xbk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:14px 24px 0;list-style:none;margin:0}
+.xbk-steps li{font-size:12.5px;font-weight:700;color:#8C95AA;padding-top:8px;border-top:4px solid #E3E7EF}
+.xbk-steps li.done,.xbk-steps li.now{color:#121A33;border-color:var(--xa)}
+.xbk-b{flex:1;overflow-y:auto;padding:22px 24px}
+.xbk-b h3{font:800 19px/1.2 system-ui,sans-serif;margin:0 0 6px}
+.xbk-b .hint{color:#56607A;font-size:14.5px;margin:0 0 16px}
+.xbk-b label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
+.xbk-b input,.xbk-b select,.xbk-b textarea{width:100%;font:16px system-ui,sans-serif;padding:13px 14px;border:1px solid #CDD3DF;border-radius:6px;background:#fff;color:#121A33;box-sizing:border-box}
+.xbk-b input:focus,.xbk-b select:focus,.xbk-b textarea:focus{outline:3px solid var(--xa);outline-offset:0;border-color:transparent}
+.xbk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xbk-opts{display:grid;gap:8px}
+.xbk-opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #CDD3DF;border-radius:6px;cursor:pointer;margin:0!important}
+.xbk-opt input{width:auto;margin-top:3px;accent-color:var(--xa)}
+.xbk-opt b{display:block;font-size:15.5px}
+.xbk-opt span{display:block;font-weight:400;color:#56607A;font-size:14px}
+.xbk-opt:has(input:checked){border-color:var(--xa);box-shadow:inset 0 0 0 1px var(--xa)}
+.xbk-step{display:flex;align-items:center;gap:0;border:1px solid #CDD3DF;border-radius:6px;overflow:hidden;width:max-content}
+.xbk-step button{width:46px;height:46px;border:0;background:#F1F3F7;font-size:20px;cursor:pointer;color:#121A33}
+.xbk-step output{min-width:52px;text-align:center;font-weight:700}
+.xbk-hs{display:grid;gap:8px;max-height:46vh;overflow-y:auto}
+.xbk-h{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:8px;border:1px solid #E3E7EF;border-radius:6px;cursor:pointer;text-align:left;background:#fff;font:inherit;color:inherit}
+.xbk-h img{width:64px;height:52px;object-fit:cover;border-radius:4px}
+.xbk-h b{display:block;font-size:15px}
+.xbk-h span{display:block;font-size:13px;color:#56607A}
+.xbk-h[aria-pressed=true]{border-color:var(--xa);box-shadow:inset 0 0 0 1px var(--xa)}
+.xbk-err{color:#B3261E;font-size:14px;font-weight:600;margin-top:10px;min-height:1.2em}
+.xbk-sum{background:#F6F7FA;border-radius:8px;padding:16px;display:grid;gap:8px;font-size:15px;margin:0}
+.xbk-sum div{display:flex;justify-content:space-between;gap:16px}
+.xbk-sum dt{color:#56607A}.xbk-sum dd{margin:0;font-weight:700;text-align:right}
+.xbk-demo{background:#FFF6D6;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.5;margin-top:16px}
+.xbk-f{display:flex;justify-content:space-between;gap:10px;padding:16px 24px;border-top:1px solid #E3E7EF;background:#fff}
+.xbk-f .xb{font-family:system-ui,sans-serif}
+.xbk-f .xb-l{color:#121A33}
+.xbk-ok{text-align:center;padding:24px 0}
+.xbk-ok .tick{width:64px;height:64px;margin:0 auto 14px;display:grid;place-items:center;border-radius:12px;background:var(--xa);color:var(--xa-fg);font-size:32px}
+.xbk-ok h3{font-size:24px}
+.xbk-ref{font:700 20px ui-monospace,monospace;letter-spacing:.08em;margin:10px 0}
+</style>
+
+<section class="xp" id="places" data-time="21" data-label="Planning tomorrow" aria-labelledby="xp-h">
+  <div class="xw">
+    <div class="xp-head">
+      <h2 id="xp-h" class="xp-title">Places to visit.</h2>
+      <p>Eight corners of the UK worth the trip, with things to do and hostels from the network nearby. Pick a place, then book a bed.</p>
+    </div>
+    <div class="xp-f" role="group" aria-label="Filter places" id="xpF"></div>
+    <div class="xp-g">
+      <ul class="xp-list" id="xpL"></ul>
+      <article class="xp-card" id="xpC" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<button type="button" class="xb xbook-fab" data-book>Book a stay</button>
+
+<div class="xbk" id="xbk" role="dialog" aria-modal="true" aria-labelledby="xbkT">
+  <div class="xbk-veil" data-close></div>
+  <div class="xbk-p">
+    <div class="xbk-top"><h2 id="xbkT">Book a stay</h2><button type="button" class="xbk-x" data-close aria-label="Close booking">&times;</button></div>
+    <ol class="xbk-steps" id="xbkS"><li>Hostel</li><li>Dates and guests</li><li>Your details</li><li>Review</li></ol>
+    <div class="xbk-b" id="xbkB"></div>
+    <div class="xbk-f" id="xbkF"><button type="button" class="xb xb-l" id="xbkBack">Back</button><button type="button" class="xb" id="xbkNext">Continue</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B='https://independenthostels.co.uk';
+const H=[{"n": "Anglesey Outdoor Centre", "p": "Holyhead, Anglesey", "i": "n-anglesey", "u": "https://independenthostels.co.uk/natters/anglesey-outdoors-tailor-your-coastal-getaway/", "r": "wales"}, {"n": "Ardentinny Outdoor Centre", "p": "Loch Long, Argyll", "i": "n-ardentinny-ext", "u": "https://independenthostels.co.uk/natters/exclusive-hire-of-ardentinny-outdoor-centre-groups-retreats-exclusive-hire/", "r": "scotland"}, {"n": "Butterton Camping Barns", "p": "Staffordshire Peak District", "i": "n-butterton", "u": "https://independenthostels.co.uk/natters/last-minute-december-weekend-escape/", "r": "england"}, {"n": "Castle Head Field Centre", "p": "Grange-over-Sands", "i": "o-castlehead", "u": "https://independenthostels.co.uk/natters/20-discount-for-exclusive-use-scout-uniform-groups-2/", "r": "england"}, {"n": "Cleikum Mill Lodge", "p": "Innerleithen, Tweed Valley", "i": "n-cleikum", "u": "https://independenthostels.co.uk/natters/a-proud-independent-hostels-member-welcoming-walkers-and-cyclists/", "r": "scotland"}, {"n": "Dale Fort Field Centre", "p": "Pembrokeshire Coast", "i": "o-dalefort", "u": "https://independenthostels.co.uk/natters/15-discount-for-exclusive-use-scout-youth-groups/", "r": "wales"}, {"n": "Flatford Mill Field Centre", "p": "Dedham Vale, Suffolk", "i": "o-flatford", "u": "https://independenthostels.co.uk/natters/15-discount-for-exclusive-use-scout-uniform-groups-3/", "r": "england"}, {"n": "Ghyll Head Activity Centre", "p": "Windermere", "i": "o-ghyllhead", "u": "https://independenthostels.co.uk/natters/cosy-heated-woodland-pods-in-the-lake-district-with-fire-pit-area-and-indoor-living-space/", "r": "england"}, {"n": "Hawes Youth Hostel", "p": "Wensleydale, Yorkshire Dales", "i": "s-hawes", "u": "https://independenthostels.co.uk/yha-hawes/", "r": "england"}, {"n": "Jordans Youth Hostel", "p": "Buckinghamshire", "i": "s-jordans", "u": "https://independenthostels.co.uk/jordans-youth-hostel/", "r": "england"}, {"n": "Juniper Hall", "p": "Mickleham, Surrey Hills", "i": "s-juniper", "u": "https://independenthostels.co.uk/discover-juniper-hall-a-unique-retreat-in-the-surrey-hills/", "r": "england"}, {"n": "Llangollen Hostel", "p": "Dee Valley", "i": "o-llangollen", "u": "https://independenthostels.co.uk/natters/enjoy-25-off-throughout-november-at-llangollen-hostel-in-this-exciting-welsh-holiday-town-at-heart-of-the-beautiful-dee-valley/", "r": "wales"}, {"n": "Mount Cook Adventure Centre", "p": "Peak District", "i": "o-mountcook", "u": "https://independenthostels.co.uk/natters/rugby-weekends-at-mount-cook-adventure-centre/", "r": "england"}, {"n": "Roaches Bunkhouse", "p": "Upper Hulme, Peak District", "i": "o-peaklodge", "u": "https://independenthostels.co.uk/natters/huge-savings-on-last-minute-stays-at-peak-lodge-in-the-stunning-peak-district/", "r": "england"}, {"n": "Tanners Hatch Hostel", "p": "Surrey Hills", "i": "s-tanners", "u": "https://independenthostels.co.uk/the-future-of-tanners-hatch-hostel-is-secure/", "r": "england"}, {"n": "Tarset Tor Bunkhouse and Bothies", "p": "Northumberland", "i": "o-tarset", "u": "https://independenthostels.co.uk/natters/christmas-at-tarset-tor/", "r": "england"}, {"n": "The Rocks at Plas Curig", "p": "Capel Curig, Eryri", "i": "o-plascurig", "u": "https://independenthostels.co.uk/natters/a-post-christmas-escape-to-eryri-snowdonia/", "r": "wales"}, {"n": "The Wild Wool Barn", "p": "Ennerdale, Lake District", "i": "o-wildwool", "u": "https://independenthostels.co.uk/natters/christmas-in-the-lake-district-3/", "r": "england"}, {"n": "Thornbridge Outdoors", "p": "Peak District", "i": "n-thornbridge", "u": "https://independenthostels.co.uk/natters/looking-for-great-value-private-room-with-everything-you-need-after-a-day-exploring-the-peak-district/", "r": "england"}, {"n": "Ty Cwch Boathouse", "p": "Cwmtydu, Ceredigion", "i": "n-container", "u": "https://independenthostels.co.uk/natters/built-from-shipping-containers-run-on-good-energy/", "r": "wales"}, {"n": "Viking Centre", "p": "Lincolnshire Wolds", "i": "o-viking", "u": "https://independenthostels.co.uk/natters/group-accomodation-in-the-linconshire-wolds/", "r": "england"}, {"n": "YHA Boswinger", "p": "Gorran, Cornwall", "i": "s-boswinger", "u": "https://independenthostels.co.uk/the-oldest-continuously-operating-yha-hostel-in-cornwall/", "r": "england"}];
+const P=[{"n": "Eryri", "hint": "Mountains", "c": "mountains", "r": "wales", "img": "hero-llanberis", "alt": "A walker above a lake on the Llanberis Path", "d": "Wales's highest peaks, slate villages and glacial lakes. Walk the Llanberis Path towards the summit of Yr Wyddfa, or follow the Snowdonia Slate Trail.", "todo": ["Hillwalking", "Climbing", "Lakes", "Slate heritage"], "hostels": ["The Rocks at Plas Curig"], "u": "https://independenthostels.co.uk/snowdonia-north-wales-bunkhouses-camping-barns-hostels/"}, {"n": "Lake District", "hint": "Mountains", "c": "mountains", "r": "england", "img": "o-wildwool", "alt": "Snow on the fells above Ennerdale", "d": "England's largest national park: high fells, lakes and quiet valleys like Ennerdale. Wainwright's Coast to Coast walk sets off from the west coast nearby.", "todo": ["Fell walking", "Wild swimming", "Boating", "Coast to Coast"], "hostels": ["The Wild Wool Barn", "Ghyll Head Activity Centre", "Castle Head Field Centre"], "u": "https://independenthostels.co.uk/lake-district-cumbria-bunkhouses-camping-barns-hostels/"}, {"n": "Peak District", "hint": "Mountains", "c": "mountains", "r": "england", "img": "n-thornbridge", "alt": "Thornbridge Outdoors in the Peak District", "d": "Gritstone edges for climbers, limestone dales for walkers and old railway lines for cyclists. The Pennine Way starts in Edale.", "todo": ["Climbing", "Cycle trails", "Caving", "Pennine Way"], "hostels": ["Thornbridge Outdoors", "Roaches Bunkhouse", "Butterton Camping Barns", "Mount Cook Adventure Centre"], "u": "https://independenthostels.co.uk/peak-district-bunkhouses-camping-barns-hostels/"}, {"n": "Pembrokeshire Coast", "hint": "Coast", "c": "coast", "r": "wales", "img": "o-dalefort", "alt": "Dale Fort on a headland above the sea", "d": "Cliff-top paths, sandy coves and seabird islands along the Pembrokeshire Coast Path, one of the UK's National Trails.", "todo": ["Coast path", "Kayaking", "Wildlife", "Beaches"], "hostels": ["Dale Fort Field Centre"], "u": "https://independenthostels.co.uk/pembrokeshire-south-wales-bunkhouses-camping-barns-hostels/"}, {"n": "Anglesey", "hint": "Island", "c": "coast", "r": "wales", "img": "n-anglesey", "alt": "Sunset over the Anglesey coast", "d": "The Wales Coast Path circles the island past beaches, sea cliffs and lighthouses, with ferries to Ireland from Holyhead.", "todo": ["Beaches", "Coasteering", "Sea kayaking", "Wales Coast Path"], "hostels": ["Anglesey Outdoor Centre"], "u": "https://independenthostels.co.uk/snowdonia-north-wales-bunkhouses-camping-barns-hostels/"}, {"n": "Argyll and Loch Long", "hint": "Lochs", "c": "lochs", "r": "scotland", "img": "n-ardentinny-ext", "alt": "Ardentinny Outdoor Centre beside Loch Long", "d": "Sea lochs, forest and hills in Loch Lomond and The Trossachs National Park, an easy journey from Glasgow.", "todo": ["Paddling", "Forest walks", "Wildlife", "Hill days"], "hostels": ["Ardentinny Outdoor Centre"], "u": "https://independenthostels.co.uk/west-coast-of-scotland-bunkhouses-bothies-hostels/"}, {"n": "Northumberland", "hint": "Countryside", "c": "country", "r": "england", "img": "o-tarset", "alt": "A frosty river and bridge in Northumberland", "d": "Dark skies, Hadrian's Wall and the wild border country around Kielder, with castles strung along the coast.", "todo": ["Stargazing", "Hadrian's Wall", "Castles", "Cycling"], "hostels": ["Tarset Tor Bunkhouse and Bothies"], "u": "https://independenthostels.co.uk/northumberland-bunkhouses-camping-barns-hostels/"}, {"n": "Dedham Vale", "hint": "Countryside", "c": "country", "r": "england", "img": "o-flatford", "alt": "Flatford Mill beside the River Stour", "d": "Gentle river walks through the landscape John Constable painted, with Flatford Mill itself on the banks of the Stour.", "todo": ["River walks", "Canoeing", "Art history", "Birdwatching"], "hostels": ["Flatford Mill Field Centre"], "u": "https://independenthostels.co.uk/norfolk-suffolk-east-england-bunkhouses-camping-barns-hostels/"}];
+
+/* ---------- places ---------- */
+const CATS=[['all','All places'],['mountains','Mountains'],['coast','Coast and islands'],['lochs','Lochs and forests'],['country','Countryside']];
+let cat='all',curP=0;
+$('#xpF').innerHTML=CATS.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+$('#xpL').innerHTML=P.map((p,i)=>`<li data-c="${p.c}"><button type="button" data-i="${i}">${esc(p.n)}<span>${esc(p.hint)}</span></button></li>`).join('');
+const showP=i=>{curP=i;const p=P[i];$$('#xpL button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+  $('#xpC').innerHTML=`<div class="xp-img"><img src="img/${esc(p.img)}.webp" alt="${esc(p.alt)}"><b>${esc(p.n)}</b></div>
+  <div class="xp-body"><p>${esc(p.d)}</p><ul class="xp-tags">${p.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <p class="xp-near"><strong>Hostels nearby in the network</strong>${p.hostels.map(esc).join(', ')}</p>
+  <div class="xp-act"><button type="button" class="xb" data-book data-place="${i}">Book a stay here</button><a class="xb xb-l" href="${esc(p.u)}">See all hostels in the area</a></div></div>`;};
+$$('#xpL button').forEach(b=>b.addEventListener('click',()=>showP(+b.dataset.i)));
+$$('#xpF button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;$$('#xpF button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#xpL li').forEach(li=>li.hidden=!(cat==='all'||li.dataset.c===cat));if(!(cat==='all'||P[curP].c===cat))showP(P.findIndex(p=>p.c===cat))}));
+showP(0);
+
+/* ---------- booking ---------- */
+const bk=$('#xbk'),body=$('#xbkB'),next=$('#xbkNext'),back=$('#xbkBack'),steps=$$('#xbkS li');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+let S,step,lastFocus;
+const reset=()=>{S={h:null,region:'all',date:'',nights:2,adults:2,kids:0,room:'dorm',dog:false,name:'',email:'',phone:'',note:''};step=0};
+const REG=[['all','All regions'],['england','England'],['wales','Wales'],['scotland','Scotland']];
+function open(pre){lastFocus=document.activeElement;reset();if(pre!=null){const p=P[pre];const h=H.find(x=>x.n===p.hostels[0]);if(h)S.h=h.n;S.region=p.r}
+  bk.classList.add('on');document.body.style.overflow='hidden';render();setTimeout(()=>$('.xbk-x').focus(),50)}
+function close(){bk.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-book]');if(t){e.preventDefault();open(t.dataset.place!=null?+t.dataset.place:null)}});
+bk.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bk.classList.contains('on'))close()});
+const err=m=>{const el=$('#xbkE');if(el)el.textContent=m;return false};
+function render(){
+  steps.forEach((li,i)=>li.className=i<step?'done':i===step?'now':'');
+  back.style.visibility=step===0||step===4?'hidden':'visible';next.style.display=step===4?'none':'';
+  next.textContent=step===3?'Send booking request':'Continue';
+  if(step===0){const list=H.filter(h=>S.region==='all'||h.r===S.region);
+    body.innerHTML=`<h3>Where would you like to stay?</h3><p class="hint">Pick a hostel from the network. You can change it later.</p>
+    <label for="xbR">Region</label><select id="xbR">${REG.map(([k,l])=>`<option value="${k}"${S.region===k?' selected':''}>${l}</option>`).join('')}</select>
+    <label>Hostel</label><div class="xbk-hs" role="group" aria-label="Hostels">${list.map(h=>`<button type="button" class="xbk-h" data-h="${esc(h.n)}" aria-pressed="${S.h===h.n}"><img src="img/${esc(h.i)}.webp" alt=""><span><b>${esc(h.n)}</b><span>${esc(h.p)}</span></span></button>`).join('')}</div><p class="xbk-err" id="xbkE"></p>`;
+    $('#xbR').onchange=e=>{S.region=e.target.value;render()};
+    $$('.xbk-h').forEach(b=>b.onclick=()=>{S.h=b.dataset.h;$$('.xbk-h').forEach(x=>x.setAttribute('aria-pressed',x===b))});}
+  if(step===1){const t=todayStr();if(!S.date)S.date=t;
+    body.innerHTML=`<h3>When, and who's coming?</h3><p class="hint">${esc(S.h)}</p>
+    <div class="xbk-row"><div><label for="xbD">Arrival date</label><input type="date" id="xbD" min="${t}" value="${S.date}"></div>
+    <div><label>Nights</label><div class="xbk-step"><button type="button" data-n="-1" aria-label="Fewer nights">&minus;</button><output id="xbN">${S.nights}</output><button type="button" data-n="1" aria-label="More nights">+</button></div></div></div>
+    <div class="xbk-row"><div><label>Adults</label><div class="xbk-step"><button type="button" data-a="-1" aria-label="Fewer adults">&minus;</button><output id="xbA">${S.adults}</output><button type="button" data-a="1" aria-label="More adults">+</button></div></div>
+    <div><label>Children</label><div class="xbk-step"><button type="button" data-k="-1" aria-label="Fewer children">&minus;</button><output id="xbK">${S.kids}</output><button type="button" data-k="1" aria-label="More children">+</button></div></div></div>
+    <label>Room</label><div class="xbk-opts">
+      ${[['dorm','Beds in a dorm','Shared room, the most budget-friendly option'],['private','Private room','Your own room, often with a family or twin layout'],['whole','Whole hostel','Exclusive use for your group']].map(([v,b,s])=>`<label class="xbk-opt"><input type="radio" name="xbRoom" value="${v}"${S.room===v?' checked':''}><span><b>${b}</b><span>${s}</span></span></label>`).join('')}</div>
+    <label class="xbk-opt" style="margin-top:12px!important"><input type="checkbox" id="xbDog"${S.dog?' checked':''}><span><b>Bringing a dog</b><span>The hostel will confirm whether dogs are allowed</span></span></label>
+    <p class="xbk-err" id="xbkE"></p>`;
+    $('#xbD').onchange=e=>S.date=e.target.value;
+    const bump=(k,d,min,max,id)=>{S[k]=Math.min(max,Math.max(min,S[k]+d));$(id).textContent=S[k]};
+    $$('[data-n]').forEach(b=>b.onclick=()=>bump('nights',+b.dataset.n,1,28,'#xbN'));
+    $$('[data-a]').forEach(b=>b.onclick=()=>bump('adults',+b.dataset.a,1,200,'#xbA'));
+    $$('[data-k]').forEach(b=>b.onclick=()=>bump('kids',+b.dataset.k,0,200,'#xbK'));
+    $$('[name=xbRoom]').forEach(r=>r.onchange=()=>S.room=r.value);$('#xbDog').onchange=e=>S.dog=e.target.checked;}
+  if(step===2){body.innerHTML=`<h3>Your details</h3><p class="hint">So the hostel can confirm your booking.</p>
+    <label for="xbNm">Full name</label><input id="xbNm" autocomplete="name" value="${esc(S.name)}">
+    <label for="xbEm">Email</label><input id="xbEm" type="email" autocomplete="email" value="${esc(S.email)}">
+    <label for="xbPh">Phone</label><input id="xbPh" type="tel" autocomplete="tel" value="${esc(S.phone)}">
+    <label for="xbNo">Anything the hostel should know?</label><textarea id="xbNo" rows="3">${esc(S.note)}</textarea><p class="xbk-err" id="xbkE"></p>`;
+    ['Nm','Em','Ph','No'].forEach((k,i)=>$('#xb'+k).oninput=e=>S[['name','email','phone','note'][i]]=e.target.value);}
+  if(step===3){const room={dorm:'Beds in a dorm',private:'Private room',whole:'Whole hostel'}[S.room];
+    body.innerHTML=`<h3>Check and send</h3><p class="hint">The hostel confirms availability and the price directly with you.</p>
+    <dl class="xbk-sum"><div><dt>Hostel</dt><dd>${esc(S.h)}</dd></div><div><dt>Arrive</dt><dd>${addDays(S.date,0)}</dd></div><div><dt>Leave</dt><dd>${addDays(S.date,S.nights)}</dd></div>
+    <div><dt>Nights</dt><dd>${S.nights}</dd></div><div><dt>Guests</dt><dd>${S.adults} adult${S.adults>1?'s':''}${S.kids?`, ${S.kids} child${S.kids>1?'ren':''}`:''}${S.dog?', 1 dog':''}</dd></div>
+    <div><dt>Room</dt><dd>${room}</dd></div><div><dt>Name</dt><dd>${esc(S.name)}</dd></div><div><dt>Email</dt><dd>${esc(S.email)}</dd></div></dl>
+    <p class="xbk-demo"><b>Concept demo.</b> This prototype sends nothing. On the live site this step would pass the request to the hostel's own booking system, so you still book direct.</p>`;}
+  if(step===4){const h=H.find(x=>x.n===S.h);const ref='IH-'+S.date.replace(/-/g,'').slice(2)+'-'+(S.h.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,3));
+    body.innerHTML=`<div class="xbk-ok"><div class="tick" aria-hidden="true">&#10003;</div><h3>Your request is ready</h3>
+    <p class="hint">In the live version it would now go to ${esc(S.h)}. Nothing has been sent from this demo.</p>
+    <p class="xbk-ref">${ref}</p><p class="hint">Example reference</p>
+    <div class="xp-act" style="justify-content:center;margin-top:18px"><a class="xb" href="${esc(h?h.u:B)}">Continue on independenthostels.co.uk</a><button type="button" class="xb xb-l" data-close style="color:#121A33">Close</button></div></div>`;}
+}
+next.addEventListener('click',()=>{
+  if(step===0&&!S.h)return err('Choose a hostel to continue.');
+  if(step===1){if(!S.date||S.date<todayStr())return err('Choose an arrival date from today onwards.');if(S.room==='whole'&&S.adults+S.kids<6)return err('Whole-hostel bookings are for groups. Add your group size, or pick a room instead.')}
+  if(step===2){if(!S.name.trim())return err('Add your name so the hostel knows who is coming.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email))return err('Add an email address like name@example.com.')}
+  step++;render();body.scrollTop=0});
+back.addEventListener('click',()=>{if(step>0){step--;render()}});
+}
+</script>
+<style>.xp,.xbk,.xbook-fab{--xbg:transparent;--xfg:var(--fg);--xfg2:var(--fg2);--xline:var(--line);--xa:#FF8A3D;--xa-fg:#1A0F08;--xsoft:rgba(255,255,255,.14);--xd:"Fraunces",Georgia,serif;--xr:8px}.xp-head h2{font-weight:400}.xp-list button{font-weight:400}.xp-img{border-radius:999px 999px 0 0}.xp-tags li{background:rgba(255,255,255,.2);color:var(--fg)}.xp-f button{color:var(--fg)}.xp-f button[aria-pressed=true]{background:#fff;color:#15203B}</style>
+<!-- 22:00 -->
+<style>
+.stories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:44px}
+.stories a{text-decoration:none}
+.stories .arch{aspect-ratio:3/4.2}
+.stories .arch img{filter:saturate(.85) brightness(.92);transition:filter .4s}
+.stories a:hover .arch img{filter:none}
+.stories strong{display:block;font:400 22px/1.15 var(--serif);margin-top:16px}
+.stories span{display:block;font-size:14.5px;color:var(--fg2);margin-top:6px}
+.stories a:nth-child(even){margin-top:60px}
+@media (max-width:1000px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.stories a:nth-child(even){margin-top:0}}
+</style>
+<section id="fire" data-time="22" data-label="By the fire">
+  <div class="wrap">
+    <p class="stamp"><time>22:00</time>Stories by the fire</p>
+    <h2>Told by the people <em>who run them.</em></h2>
+    <div class="stories" id="stories"></div>
+  </div>
+</section>
+
+<!-- 23:30 -->
+<style>
+.night-grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cover{width:clamp(130px,13vw,170px);transform:rotate(-5deg);box-shadow:0 0 60px -10px rgba(255,201,77,.5)}
+.price{font:300 clamp(64px,8vw,120px)/1 var(--serif)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.pair > div{padding:clamp(28px,4vw,48px);border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pair h3{font:400 clamp(30px,3vw,44px)/1.05 var(--serif)}
+.pair p{color:var(--fg2);margin:12px 0 22px}
+.pair .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+body.dark .btn-line{color:var(--fg)}
+footer{padding:90px 0 110px;font-size:15px;color:var(--fg2)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--fg)}
+.foot ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap}
+.phone{font:300 clamp(40px,4.4vw,64px)/1 var(--serif);color:var(--fg);text-decoration:none;display:block;margin-bottom:8px}
+@media (max-width:900px){.night-grid{grid-template-columns:auto minmax(0,1fr)}.night-grid .last{grid-column:1/-1}.pair{grid-template-columns:1fr}}
+</style>
+<section id="lightsout" data-time="23.6" data-label="Lights out">
+  <div class="wrap">
+    <p class="stamp"><time>23:30</time>Lights out</p>
+    <h2 style="margin-bottom:44px">Plan tomorrow <em>under the stars.</em></h2>
+    <div class="night-grid">
+      <img class="cover" src="img/guide-cover.jpg" alt="Cover of the Independent Hostels 2027 guide" width="140" height="205" loading="lazy">
+      <div><h3 style="font:400 clamp(30px,3vw,44px)/1.05 var(--serif)">The 2027 guide</h3><p style="color:var(--fg2);margin-top:10px;max-width:44ch">343 hostels, bunkhouses and camping barns across the UK, in one printed guide for planning your next trip.</p></div>
+      <div class="last"><div class="price">£7.95</div><a class="btn btn-glow" href="https://independenthostels.co.uk/buy-independent-hostel-guide/" style="margin-top:14px">Order the guide</a></div>
+    </div>
+    <div class="pair">
+      <div><h3>Run a hostel or bunkhouse?</h3><p>Join the UK's largest network of independent hostels and get your beds in front of walkers, cyclists, families and groups.</p><div class="row"><a class="btn btn-glow" href="https://independenthostels.co.uk/advertise-your-hostel/">Advertise your hostel</a><a class="btn btn-line" href="https://independenthostels.co.uk/advertise-your-bunkhouse/">Advertise your bunkhouse</a></div></div>
+      <div><h3>Get the newsletter.</h3><p>Late availability, special offers and stories from the network, straight to your inbox.</p><div class="row"><a class="btn btn-glow" href="https://independenthostels.co.uk/newsletter">Sign up for the newsletter</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="phone" href="tel:+441629580427">01629 580427</a>Open 9.30am to 5.30pm, Monday to Friday.</div>
+      <div><ul><li><a href="https://www.facebook.com/indiehostelsuk/" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/indiehostelsuk/" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@indiehostelsuk" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/user/IndependentHostels" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/independent-hostels-uk/" rel="noopener">LinkedIn</a></li><li><a href="https://twitter.com/indiehostelsuk/" rel="noopener">X</a></li><li><a href="https://www.pinterest.co.uk/indiehostelsuk/" rel="noopener">Pinterest</a></li></ul><p style="margin-top:16px">Independent Hostels Ltd, CRN 13994209. The Grand Pavilion, South Parade, Matlock Bath, Derbyshire, DE4 3NR.<br>&copy; 2026 Independent Hostels. All rights reserved.</p></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- sky by hour ---- */
+const K=[[6,'#86B6E3','#FFD2A1','#5E7A8C','#7F9A8E','#9FB59A'],[9,'#5FA8E8','#CFE7F7','#4F7590','#6D9481','#8FB08A'],[13,'#4A97E0','#BFE0F5','#4A6E86','#62897A','#86A884'],
+ [17,'#6B94CF','#F6D7A8','#5A6478','#6E7E70','#8A9A78'],[18.8,'#7E5C9E','#FF9D5C','#4E3B5E','#5D4659','#6E5252'],[20.2,'#2F2D63','#B0567A','#26223F','#2D2840','#352C42'],
+ [22,'#0E1338','#2A2558','#0D1028','#121530','#171A36'],[24,'#050817','#11163A','#06081A','#0A0D22','#0E112A']];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const x=hex(a),y=hex(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`};
+const sky=$('#sky'),stars=$('#stars'),orb=$('#orb'),ct=$('#clockT'),cl=$('#clockL'),hp=[$('#h1'),$('#h2'),$('#h3')];
+const secs=$$('main section');
+function hourNow(){const mid=scrollY+innerHeight*.5;let a=secs[0],b=secs[0];
+  for(const s of secs){if(s.offsetTop<=mid)a=s;else{b=s;break}}
+  if(a===b||b===secs[0])return +a.dataset.time;const ta=+a.dataset.time,tb=+b.dataset.time,t=Math.min(1,Math.max(0,(mid-a.offsetTop)/(b.offsetTop-a.offsetTop)));return [ta+(tb-ta)*t,a]}
+function paint(){let r=hourNow(),h,sec;if(Array.isArray(r)){h=r[0];sec=r[1]}else{h=r;sec=secs.find(s=>+s.dataset.time===h)||secs[0]}
+  let i=0;while(i<K.length-2&&h>K[i+1][0])i++;const A=K[i],Bk=K[i+1],t=Math.min(1,Math.max(0,(h-A[0])/(Bk[0]-A[0])));
+  sky.style.background=`linear-gradient(180deg,${mix(A[1],Bk[1],t)} 0%,${mix(A[2],Bk[2],t)} 100%)`;
+  hp.forEach((p,j)=>p.setAttribute('fill',mix(A[3+j],Bk[3+j],t)));
+  stars.style.opacity=Math.min(1,Math.max(0,(h-19.8)/2));
+  document.body.classList.toggle('dark',h>19.3);
+  const hh=Math.floor(Math.min(h,23.99)),mm=Math.floor((Math.min(h,23.99)-hh)*60/5)*5;ct.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');cl.textContent=sec.dataset.label;
+  const day=h<20,f=day?Math.min(1,(h-6)/14):Math.min(1,(h-20)/4),ang=Math.PI*(1-f);
+  orb.setAttribute('cx',32+30*Math.cos(ang));orb.setAttribute('cy',34-30*Math.sin(ang));orb.setAttribute('fill',day?'#FFC94D':'#E8EEFF');
+  $('.top').classList.toggle('scrolled',scrollY>40);
+  $('#hills').style.transform=reduce?'':`translateY(${Math.min(60,scrollY*.02)}px)`;}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{paint();tick=false})}},{passive:true});
+addEventListener('resize',()=>{drawStars();paint()});
+
+/* ---- stars ---- */
+function drawStars(){const c=stars,x=c.getContext('2d'),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;x.scale(d,d);
+  let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<Math.round(w*h/2600);i++){const y=r()*h*.8,a=.25+r()*.75,z=r()<.06?1.6:r()*1.1+.3;x.fillStyle=`rgba(255,255,255,${a})`;x.beginPath();x.arc(r()*w,y,z,0,7);x.fill()}}
+drawStars();paint();
+
+/* ---- trails ---- */
+const T=["Hadrian's Wall Path", "West Highland Way", "The Pennine Way", "Coast to Coast", "South West Coast Path", "Wales Coast Path", "Pembrokeshire Coast Path", "Offa's Dyke", "Great Glen Way", "Cumbria Way", "The Dales Way", "South Downs Way", "North Downs Way", "Southern Upland Way", "Cape Wrath Trail", "The Hebridean Way", "North Coast 500", "Speyside Way", "Snowdonia Slate Trail", "Glyndwr's Way", "Cambrian Way", "The Beacons Way", "Lon Las Cymru", "Traws Eryri", "King Alfred's Way", "Hadrian's Cycleway", "Sea to Sea C2C", "Pennine Bridleway", "Pennine Journey", "Lakeland Way", "Yorkshire Three Peaks", "Settle to Carlisle", "The Limestone Way", "Peak Pilgrimage", "The Tarka Trail", "Wye Valley Walk", "St Cuthbert's Way", "St Oswald's Way", "Northumberland Coast Path", "Coast and Castles", "Rob Roy Way", "Loch Ness 360", "John o' Groats Trail", "Land's End to John o' Groats", "Devon Coast to Coast", "The Pilgrims' Way", "Shropshire Way", "Ravenber Way", "Yoredale Way", "Great North Trail", "Isaac's Tea Trail", "Surrey Hills Loop", "Sandstone Way", "The Scottish National Trail", "North Sea Cycle Route", "Cathedrals Cycle Route", "Walney to Wear", "Dales High Way"],F={"Hadrian's Wall Path": "https://independenthostels.co.uk/hadrians-wall-path-accommodation-bunkhouses-hostels/", "West Highland Way": "https://independenthostels.co.uk/west-highland-way-accommodation/", "The Pennine Way": "https://independenthostels.co.uk/pennine-way-accommodation/", "Coast to Coast": "https://independenthostels.co.uk/coast-to-coast-walk-accommodation/", "South West Coast Path": "https://independenthostels.co.uk/south-west-coast-path/"},ROUTES='https://independenthostels.co.uk/discover/long-distance-routes/';
+const places={"Hadrian's Wall Path":'84 miles, coast to coast',"West Highland Way":'Milngavie to Fort William',"The Pennine Way":'The backbone of England',"Coast to Coast":"Wainwright's St Bees to Robin Hood's Bay","South West Coast Path":'The longest National Trail'};
+$('#feat').innerHTML=Object.entries(F).map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}<span>${esc(places[n]||'View hostels')}</span></a></li>`).join('');
+const rest=T.filter(n=>!F[n]);$('#tlist').innerHTML=rest.map(n=>`<li><a href="${ROUTES}">${esc(n)}</a></li>`).join('');
+const tli=$$('#tlist li'),tq=$('#tq'),tc=$('#tc'),norm=s=>s.toLowerCase().replace(/[’']/g,'');
+tq.addEventListener('input',()=>{const q=norm(tq.value.trim());let n=0;tli.forEach(li=>{const m=norm(li.textContent).includes(q);li.hidden=!m;if(m)n++});tc.textContent=q?(n?n+' found':'None found. Try the full route list.'):''});
+
+/* ---- ways strip ---- */
+const W=[["Hire the whole hostel","One enquiry, many venues","whole-hire","/group-accommodation/"],["Christmas","Space left for a cosy Christmas","christmas","/christmas-accommodation-availability-hostels-bunkhouses/"],
+ ["New Year","See the year in round a bonfire","newyear","/new-year-accommodation-availability/"],["Real fires","Wood burners and log stoves","fires","/hostels-with-log-burners/"],
+ ["School residentials","Great value, tailor-made","schools","/school-residentials-accommodation/"],["Perfect for you","Dog-friendly, by the sea and more","perfect","/discover/perfect-for-you/"],
+ ["Bank and school holidays","Who still has beds","holidays","/discover/peak-seasons/"],["What is a hostel?","Every type explained","what-is","/what-is-a-hostel/"]];
+const strip=$('#strip');strip.innerHTML=W.map(w=>`<a href="https://independenthostels.co.uk${w[3]}"><div class="arch"><img src="img/${w[2]}.webp" alt="" loading="lazy"></div><strong>${esc(w[0])}</strong><span>${esc(w[1])}</span></a>`).join('');
+$('#sp').onclick=()=>strip.scrollBy({left:-strip.clientWidth*.8,behavior:'smooth'});$('#sn').onclick=()=>strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'});
+
+/* ---- offers with peek ---- */
+const O=[{"k": "offer", "h": "Flatford Mill Field Centre", "p": "Dedham Vale, Suffolk", "x": 88.02, "y": 71.98, "t": "15% off exclusive use for Scout and uniform groups", "d": "The Field Studies Council's first residential centre, in the countryside of Dedham Vale.", "i": "o-flatford", "u": "https://independenthostels.co.uk/natters/15-discount-for-exclusive-use-scout-uniform-groups-3/"}, {"k": "offer", "h": "Mount Cook Adventure Centre", "p": "Peak District", "x": 62.74, "y": 60.78, "t": "Rugby weekends at Mount Cook", "d": "Away fixture or club tour this season? Mount Cook can sleep and feed the squad.", "i": "o-mountcook", "u": "https://independenthostels.co.uk/natters/rugby-weekends-at-mount-cook-adventure-centre/"}, {"k": "late", "h": "The Wild Wool Barn", "p": "Ennerdale, Lake District", "x": 45.42, "y": 46.76, "t": "Christmas in the Lake District", "d": "There is still time to book The Wild Wool Barn for a Lake District Christmas.", "i": "o-wildwool", "u": "https://independenthostels.co.uk/natters/christmas-in-the-lake-district-3/"}, {"k": "offer", "h": "The Rocks at Plas Curig", "p": "Capel Curig, Eryri", "x": 40.29, "y": 60.78, "t": "20% off exclusive hire in January", "d": "A post-Christmas escape to Eryri: exclusive hire from 3 to 31 January, Sunday to Thursday.", "i": "o-plascurig", "u": "https://independenthostels.co.uk/natters/a-post-christmas-escape-to-eryri-snowdonia/"}, {"k": "late", "h": "Butterton Camping Barns", "p": "Staffordshire Peak District", "x": 59.84, "y": 60.78, "t": "Last-minute December weekend", "d": "Wills Bunk Barn has just opened up December dates for a spontaneous Peak District getaway.", "i": "n-butterton", "u": "https://independenthostels.co.uk/natters/last-minute-december-weekend-escape/"}, {"k": "offer", "h": "Dale Fort Field Centre", "p": "Pembrokeshire Coast", "x": 28.29, "y": 74.51, "t": "15% off exclusive use for Scout and youth groups", "d": "High on the cliffs of the Pembrokeshire Coast National Park, with views across the water.", "i": "o-dalefort", "u": "https://independenthostels.co.uk/natters/15-discount-for-exclusive-use-scout-youth-groups/"}, {"k": "late", "h": "Roaches Bunkhouse", "p": "Upper Hulme, Peak District", "x": 58.87, "y": 60.29, "t": "25% off Peak Lodge until 18 December", "d": "£650 per night for up to 25 guests.", "i": "o-peaklodge", "u": "https://independenthostels.co.uk/natters/huge-savings-on-last-minute-stays-at-peak-lodge-in-the-stunning-peak-district/"}, {"k": "offer", "h": "Viking Centre", "p": "Lincolnshire Wolds", "x": 77.16, "y": 58.24, "t": "Midweek discounts for smaller family groups", "d": "Group accommodation for a small club or a large family.", "i": "o-viking", "u": "https://independenthostels.co.uk/natters/group-accomodation-in-the-linconshire-wolds/"}, {"k": "late", "h": "Tarset Tor Bunkhouse and Bothies", "p": "Northumberland", "x": 55.58, "y": 40.49, "t": "The whole site for Christmas", "d": "A three-day Christmas holiday for up to 56 people on a five-acre site.", "i": "o-tarset", "u": "https://independenthostels.co.uk/natters/christmas-at-tarset-tor/"}, {"k": "offer", "h": "Castle Head Field Centre", "p": "Grange-over-Sands", "x": 50.06, "y": 50.0, "t": "15% off exclusive use for Scout and uniform groups", "d": "At the southern gateway to the Lake District, close to Morecambe Bay.", "i": "o-castlehead", "u": "https://independenthostels.co.uk/natters/20-discount-for-exclusive-use-scout-uniform-groups-2/"}, {"k": "offer", "h": "Llangollen Hostel", "p": "Dee Valley", "x": 47.45, "y": 62.06, "t": "25% off in the Dee Valley", "d": "Flexible rooms in a lively Welsh holiday town.", "i": "o-llangollen", "u": "https://independenthostels.co.uk/natters/enjoy-25-off-throughout-november-at-llangollen-hostel-in-this-exciting-welsh-holiday-town-at-heart-of-the-beautiful-dee-valley/"}, {"k": "offer", "h": "Ghyll Head Activity Centre", "p": "Windermere", "x": 49.67, "y": 48.73, "t": "Heated woodland pods near Windermere", "d": "Wooden camping pods with a fire pit area and indoor living space.", "i": "o-ghyllhead", "u": "https://independenthostels.co.uk/natters/cosy-heated-woodland-pods-in-the-lake-district-with-fire-pit-area-and-indoor-living-space/"}];
+$('#rows').innerHTML=O.map(o=>`<li data-k="${o.k}"><a href="${esc(o.u)}" data-img="${esc(o.i)}"><img class="m" src="img/${esc(o.i)}.webp" alt="" loading="lazy"><span class="h">${esc(o.h)}</span><span class="t">${esc(o.t)}</span><span class="k k-${o.k}">${o.k==='offer'?'Special offer':'Late availability'}</span></a></li>`).join('');
+const peek=$('#peek'),pimg=$('#peekImg');
+$$('#rows a').forEach(a=>{a.addEventListener('mouseenter',()=>{pimg.src=`img/${a.dataset.img}.webp`;peek.classList.add('on')});a.addEventListener('mouseleave',()=>peek.classList.remove('on'))});
+addEventListener('mousemove',e=>{peek.style.left=e.clientX+40+150+'px';peek.style.top=e.clientY+'px';if(e.clientX>innerWidth-400)peek.style.left=e.clientX-190+'px'},{passive:true});
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#rows li').forEach(li=>li.hidden=!(b.dataset.f==='all'||li.dataset.k===b.dataset.f));setTimeout(paint,50)});
+
+/* ---- group ---- */
+const gs=$('#gs'),go=$('#go'),gt=$('#gt');const say=()=>{const n=+gs.value;go.textContent=n;
+  gt.textContent=n<12?'A private room or a small bunkhouse will suit you. Many hostels let you book a dorm just for your group.':n<=60?'The sweet spot. Most hostels and bunkhouses sleep between 12 and 60, so the whole place can be yours.':'Large hostels and outdoor centres sleep up to 200. Ideal for schools, clubs and big celebrations.'};
+gs.addEventListener('input',say);say();
+
+/* ---- stories ---- */
+const S=[{"k": "story", "h": "Tanners Hatch Hostel", "p": "Surrey Hills", "x": 74.26, "y": 78.87, "t": "The future of Tanners Hatch is secure", "d": "The Friends of Tanners Hatch CIC has signed a lease with the National Trust. It reopens in 2027, independent and volunteer-run.", "i": "s-tanners", "u": "https://independenthostels.co.uk/the-future-of-tanners-hatch-hostel-is-secure/"}, {"k": "story", "h": "YHA Boswinger", "p": "Gorran, Cornwall", "x": 31.58, "y": 88.82, "t": "The oldest continuously operating YHA hostel in Cornwall", "d": "Open since 1932, now cared for by new independent owners.", "i": "s-boswinger", "u": "https://independenthostels.co.uk/the-oldest-continuously-operating-yha-hostel-in-cornwall/"}, {"k": "story", "h": "Juniper Hall", "p": "Mickleham, Surrey Hills", "x": 75.23, "y": 78.73, "t": "A unique retreat in the Surrey Hills", "d": "A historic setting for residential groups, training events, family gatherings and retreats.", "i": "s-juniper", "u": "https://independenthostels.co.uk/discover-juniper-hall-a-unique-retreat-in-the-surrey-hills/"}, {"k": "story", "h": "Hawes Youth Hostel", "p": "Wensleydale, Yorkshire Dales", "x": 56.84, "y": 49.02, "t": "Hospitality, hard work and a whole lot of heart", "d": "Dave, the owner, on what it is really like to run a hostel.", "i": "s-hawes", "u": "https://independenthostels.co.uk/yha-hawes/"}, {"k": "story", "h": "Jordans Youth Hostel", "p": "Buckinghamshire", "x": 72.32, "y": 75.39, "t": "More than just a bed for the night", "d": "Dorms, private rooms and a community to become part of.", "i": "s-jordans", "u": "https://independenthostels.co.uk/jordans-youth-hostel/"}];
+$('#stories').innerHTML=S.map(s=>`<a href="${esc(s.u)}"><div class="arch"><img src="img/${esc(s.i)}.webp" alt="${esc(s.h)}" loading="lazy"></div><strong>${esc(s.t)}</strong><span>${esc(s.h)}</span></a>`).join('');
+setTimeout(paint,300);
+}
+</script>
+<style>.cx{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;display:flex;gap:2px;background:#0F1A14;padding:4px;border-radius:4px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:600 13px/1 system-ui,sans-serif}.cx span{color:#9DB8A4;padding:10px 10px 10px 8px}.cx a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:3px;display:flex;gap:6px;white-space:nowrap}.cx a b{color:#FF5B1F}.cx a[aria-current]{background:#fff;color:#0F1A14}.cx a:hover{background:#2C5A3D}.cx a[aria-current]:hover{background:#fff}@media(max-width:560px){.cx span{display:none}.cx a{padding:10px 8px}}</style><nav class="cx" aria-label="Design concepts"><span>Concept</span><a href="index.html"><b>A</b>Signpost</a><a href="night.html" aria-current=page><b>B</b>Day to night</a><a href="postcards.html"><b>C</b>Postcards</a></nav>
+</body>
+</html>

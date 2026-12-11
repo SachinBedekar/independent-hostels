@@ -145,6 +145,7 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
       <li><a href="#stay" data-img="christmas" data-cap="Christmas">Ways to stay <small>Seasons, groups, schools</small></a></li>
       <li><a href="#places" data-img="hero-llanberis" data-cap="Places to visit">Places to visit <small>Eight trips worth taking</small></a></li>
       <li><a href="#trails" data-img="trails" data-cap="On the trail">Trails <small>Hostels along the routes</small></a></li>
+      <li><a href="#calc" data-img="fires" data-cap="Book direct">Book direct calculator <small>For hostel owners</small></a></li>
       <li><a href="#groups" data-img="whole-hire" data-cap="Whole-hostel hire">Group hire <small>One enquiry, many venues</small></a></li>
       <li><a href="#news" data-img="n-cleikum" data-cap="Cleikum Mill Lodge">News <small>From the network</small></a></li>
       <li><a href="#guide" data-img="hero-cyclists" data-cap="The 2027 guide">The guide <small>343 places, £7.95</small></a></li>
@@ -646,6 +647,78 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
   </div>
 </section>
 
+<!-- ================= BOOK DIRECT CALCULATOR ================= -->
+<style>
+.calc{background:linear-gradient(180deg,var(--bone) 0%,#EFEBDF 100%);padding:clamp(80px,10vw,140px) 0}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:start}
+.calc .lede{color:var(--ink-2);margin:18px 0 22px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.presets button{border:0;cursor:pointer;background:#E1E7E0;color:var(--ink);font:600 13.5px var(--text);padding:10px 12px;border-radius:var(--r);min-height:40px}
+.presets button[aria-pressed=true]{background:var(--ink);color:#fff}
+.inputs{display:grid;gap:14px}
+.in label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.in label output{font:800 24px/1 var(--disp);color:var(--ink)}
+.in input{width:100%;accent-color:var(--hivis);height:30px}
+.in small{display:block;font-size:12.5px;color:var(--ink-2)}
+.res{background:var(--moss);color:#fff;border-radius:var(--r);padding:clamp(22px,3vw,34px);position:sticky;top:100px}
+.res h3{font:800 22px/1 var(--disp);color:var(--sage);margin-bottom:16px}
+.big{font:900 clamp(56px,6vw,88px)/.9 var(--disp);color:var(--hivis)}
+.big-l{font-size:15px;color:#fff;margin:6px 0 22px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.rgrid div{background:var(--moss-2);border-radius:var(--r);padding:14px}
+.rgrid b{display:block;font:800 30px/1 var(--disp)}
+.rgrid span{display:block;font-size:13px;color:var(--sage);margin-top:4px}
+.mixbar{height:14px;border-radius:2px;background:#2B4A39;display:flex;overflow:hidden;margin:6px 0 8px}
+.mixbar i{display:block;height:100%}
+.mixbar .d{background:var(--sage)}.mixbar .o{background:var(--hivis)}.mixbar .s{background:var(--sun)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sage)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.src{font-size:12px;color:var(--ink-2);margin-top:22px;line-height:1.5}
+.src a{color:var(--ink-2)}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}.res{position:static}}
+</style>
+<section class="calc" id="calc" data-time="16" data-label="Do the maths" aria-labelledby="calc-h">
+  <div class="wrap calc-grid">
+    <div>
+      <p class="stamp"><time>16:00</time>Do the maths</p>
+      <h2 id="calc-h">What booking platforms cost your hostel.</h2>
+      <p class="lede">For hostel and bunkhouse owners. Booking platforms charge commission on every stay they send. Move a few points of those bookings to direct and the saving is yours to keep.</p>
+      <p style="font-weight:700;font-size:15px">Your main booking platform</p>
+      <div class="presets" role="group" aria-label="Commission preset">
+        <button type="button" data-c="15" aria-pressed="false">Booking.com 15%</button>
+        <button type="button" data-c="18" aria-pressed="true">Booking.com with extras 18%</button>
+        <button type="button" data-c="15.5" aria-pressed="false">Airbnb 15.5%</button>
+        <button type="button" data-c="15" aria-pressed="false">Hostelworld 15%</button>
+        <button type="button" data-c="18" aria-pressed="false">Hostelworld Elevate 18%</button>
+      </div>
+      <div class="inputs">
+        <div class="in"><label for="cBeds">Beds <output id="oBeds"></output></label><input id="cBeds" type="range" min="6" max="200" step="1" value="30"><small>Most hostels and bunkhouses in the network sleep 12 to 60.</small></div>
+        <div class="in"><label for="cRate">Average price per bed per night <output id="oRate"></output></label><input id="cRate" type="range" min="10" max="80" step="1" value="28"></div>
+        <div class="in"><label for="cOcc">Average occupancy across the year <output id="oOcc"></output></label><input id="cOcc" type="range" min="10" max="90" step="1" value="45"></div>
+        <div class="in"><label for="cOta">Share of bookings through platforms <output id="oOta"></output></label><input id="cOta" type="range" min="0" max="90" step="1" value="30"><small>European hotels take about 30% of bookings through platforms (HOTREC 2025).</small></div>
+        <div class="in"><label for="cCom">Commission you pay <output id="oCom"></output></label><input id="cCom" type="range" min="5" max="30" step="0.5" value="18"></div>
+        <div class="in"><label for="cShift">Bookings moved from platforms to direct <output id="oShift"></output></label><input id="cShift" type="range" min="1" max="20" step="1" value="5"><small>Percentage points of all bookings. TWC models a 5-point shift as the base case.</small></div>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <h3>Your year in numbers</h3>
+      <div class="big" id="rSave">£0</div>
+      <p class="big-l">kept each year by moving <span id="rShiftTxt">5</span> points of bookings to direct</p>
+      <div class="rgrid">
+        <div><b id="rRev">£0</b><span>Room revenue a year</span></div>
+        <div><b id="rPaid">£0</b><span>Commission paid to platforms a year</span></div>
+        <div><b id="rMonth">£0</b><span>Saving a month</span></div>
+        <div><b id="rNights">0</b><span>Bed nights sold a year</span></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--sage);margin-bottom:4px">Where your bookings come from, after the shift</p>
+      <div class="mixbar" aria-hidden="true"><i class="d" id="bD"></i><i class="s" id="bS"></i><i class="o" id="bO"></i></div>
+      <div class="legend"><span><i style="background:var(--sage)"></i>Direct today</span><span><i style="background:var(--sun)"></i>Moved to direct</span><span><i style="background:var(--hivis)"></i>Still on platforms</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-hv" href="https://independenthostels.co.uk/advertise-your-hostel/">List your hostel</a><a class="btn btn-ghost" href="https://independenthostels.co.uk/advertise-your-bunkhouse/">List your bunkhouse</a></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="src">How it works: bed nights = beds &times; 365 &times; occupancy. Revenue = bed nights &times; price. Commission paid = revenue &times; platform share &times; commission rate. Saving = revenue moved to direct &times; (commission rate &minus; 1.5% card fee). Commission figures: Booking.com 15% standard UK rate, often 17% to 22% with Genius, Preferred Partner and payment charges; Airbnb single host fee 15.5%; Hostelworld 15%, or 18% with Elevate. Estimates only: check your own contracts.</p></div>
+</section>
+
 <!-- ================= GROUP HIRE ================= -->
 <style>
 .groups{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(180deg,var(--bone) 0%,#F8E6D2 55%,#F6D7B9 100%)}
@@ -967,6 +1040,18 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f
   let n=0;D.forEach((m,i)=>{const on=filter==='all'||m.k===filter;pins[i].hidden=!on;lis[i].hidden=!on;if(on)n++});
   $('#fcount').textContent=n+(n===1?' update':' updates');const v=D.map((m,i)=>i).filter(i=>!lis[i].hidden);if(!v.includes(sel))pick(v[0],true)}));
 pick(0,false);fit();
+
+/* book direct calculator */
+const cv2={beds:$('#cBeds'),rate:$('#cRate'),occ:$('#cOcc'),ota:$('#cOta'),com:$('#cCom'),shift:$('#cShift')};
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+function calc(){const b=+cv2.beds.value,r=+cv2.rate.value,o=+cv2.occ.value/100,ota=+cv2.ota.value/100,c=+cv2.com.value/100;let sh=+cv2.shift.value/100;sh=Math.min(sh,ota);
+  const nights=b*365*o,rev=nights*r,paid=rev*ota*c,save=rev*sh*Math.max(0,c-0.015);
+  $('#oBeds').textContent=b;$('#oRate').textContent='£'+r;$('#oOcc').textContent=Math.round(o*100)+'%';$('#oOta').textContent=Math.round(ota*100)+'%';$('#oCom').textContent=(c*100).toFixed(1).replace('.0','')+'%';$('#oShift').textContent=Math.round(sh*100)+' pts';
+  $('#rSave').textContent=gbp(save);$('#rShiftTxt').textContent=Math.round(sh*100);$('#rRev').textContent=gbp(rev);$('#rPaid').textContent=gbp(paid);$('#rMonth').textContent=gbp(save/12);$('#rNights').textContent=Math.round(nights).toLocaleString('en-GB');
+  $('#bD').style.width=((1-ota)*100)+'%';$('#bS').style.width=(sh*100)+'%';$('#bO').style.width=((ota-sh)*100)+'%';}
+Object.values(cv2).forEach(i=>i.addEventListener('input',()=>{if(i===cv2.com)$$('.presets button').forEach(x=>x.setAttribute('aria-pressed','false'));calc()}));
+$$('.presets button').forEach(b=>b.addEventListener('click',()=>{$$('.presets button').forEach(x=>x.setAttribute('aria-pressed',x===b));cv2.com.value=b.dataset.c;calc()}));
+calc();
 
 /* ways: put the title into the reveal */
 $$('.slice').forEach(s=>{const d=s.querySelector('.slice-d');d.innerHTML=`<b>${esc(s.querySelector('.slice-t').textContent)}</b>${esc(d.textContent)}`});

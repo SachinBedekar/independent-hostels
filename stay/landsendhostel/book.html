@@ -20,7 +20,7 @@ img{display:block;max-width:100%}a{color:inherit}
 /* network strip + bar */
 .net{position:relative;z-index:61;background:var(--ink);color:var(--sage);font-size:13px}
 .net .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
-.net a{color:#fff;font-weight:700;text-decoration:none}.net img{height:16px;display:inline-block;vertical-align:-3px;margin-right:8px;filter:invert(1)}
+.net a{color:#fff;font-weight:700;text-decoration:none}.net .back{display:inline-flex;align-items:center;gap:2px}.net .back::before{content:"";width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:8px}.net .orig a{font-weight:600;color:var(--sage);text-decoration:underline}.net a:hover{color:var(--hivis)}.net img{height:16px;display:inline-block;vertical-align:-3px;margin-right:8px;filter:invert(1)}
 .bar{position:sticky;top:0;z-index:60;color:#fff;background:transparent;transition:background .3s;margin-bottom:-78px}
 .bar.solid,.bar.fixed{background:var(--moss)}.bar.fixed{margin-bottom:0}
 .bar .wrap{display:flex;align-items:center;gap:22px;height:78px}
@@ -171,7 +171,7 @@ dl.kv{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}dl.kv dt{font-w
 .mbar{display:none}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(8,12,10,.95);display:grid;place-items:center;padding:20px}.lb[hidden]{display:none}
 .lb img{max-width:min(1600px,96vw);max-height:86vh;border-radius:2px}.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
-@media (max-width:900px){.bar nav,.bar .call{display:none}.brand{font-size:24px}.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border:0}
+@media (max-width:900px){.net .orig{display:none}.bar nav,.bar .call{display:none}.brand{font-size:24px}.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border:0}
  .two,.bk,.signpost,.hero-row{grid-template-columns:1fr}.foot .wrap{grid-template-columns:1fr}
  .post{flex-direction:row;flex-wrap:wrap;padding-left:0}.post::before{display:none}.post a,.post a.l{margin:0;padding:10px 34px 10px 14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);font-size:20px}.post a span{display:none}
  .sign{font-size:21px}.sign.l{margin-left:0;padding:13px 46px 13px 18px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}
@@ -183,7 +183,7 @@ dl.kv{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}dl.kv dt{font-w
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hostel", "name": "Lands End Hostel", "description": "Come stay at the very edge of Britain! Only a mile from Land’s End, Land's End Hostel mill barn has great views of the Scillys", "telephone": "07585 625774", "address": "Lands End Hostel, Mill Barn, Trevescan, Sennen, Nr Land’s End, Penzance, TR19 7AQ", "geo": {"@type": "GeoCoordinates", "latitude": 50.065286, "longitude": -5.697114}, "priceRange": "From £79", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Private rooms", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Family rooms", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bedding provided", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Fully heated", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Breakfast available (with notice)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Meals available locally", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Self catering facilities", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bike/equipment store (unlocked)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Showers", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Shop", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Clothes washing facilities", "value": true}, {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Within 1 mile of NCN", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Dogs by arrangement", "value": true}]}</script>
 </head><body>
-<div class="net"><div class="wrap"><span><a href="../../index.html"><img src="../../img/logo.svg" alt="">Independent Hostels</a> member, the UK's largest hostel network</span><span>Book direct. No booking fees.</span></div></div>
+<div class="net"><div class="wrap"><a class="back" href="../../hostels/landsendhostel.html"><img src="../../img/logo.svg" alt="">Back to Independent Hostels</a><span class="orig"><a href="https://independenthostels.co.uk/members/landsendhostel/" rel="noopener">View the original listing on independenthostels.co.uk</a></span></div></div>
 <header class="bar fixed"><div class="wrap"><a class="brand" href="index.html">Lands End Hostel</a><nav aria-label="Main"><a href="index.html">The hostel</a><a href="rooms.html">Rooms and rates</a><a href="explore.html">Explore in 3D</a></nav>
 <a class="call" href="tel:07585625774">07585 625774</a><a class="btn btn-hv" href="book.html">Book direct</a></div></header>
 <main><section class="page-h"><div class="wrap"><h1>Book direct</h1><p class="lead">No booking fees. Pay a small deposit now and the rest on arrival.</p></div></section>
@@ -213,7 +213,7 @@ dl.kv{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}dl.kv dt{font-w
 <div><h4>Lands End Hostel</h4><p>Lands End Hostel, Mill Barn, Trevescan, Sennen, Nr Land’s End, Penzance, TR19 7AQ</p><p style="margin-top:8px"><a href="tel:07585625774">07585 625774</a></p></div>
 <div><h4>Plan your stay</h4><p><a href="rooms.html">Rooms and rates</a><br><a href="explore.html">Explore the area in 3D</a><br><a href="book.html">Book direct</a></p></div>
 <div><h4>Part of the network</h4><a class="net-badge" href="../../hostels/landsendhostel.html"><img src="../../img/logo.svg" alt="Independent Hostels"><span>Listed in the Independent Hostel Guide 2027</span></a></div>
-<div class="legal"><span>&copy; 2026 Lands End Hostel</span><span>A website from the Independent Hostels network</span></div>
+<div class="legal"><span>&copy; 2026 Lands End Hostel</span><span><a href="../../index.html">Independent Hostels home</a> &nbsp;|&nbsp; <a href="../../hostels/landsendhostel.html">This hostel on the network</a> &nbsp;|&nbsp; <a href="https://independenthostels.co.uk/members/landsendhostel/" rel="noopener">Original listing</a></span></div>
 </div></footer>
 <div class="mbar"><span><b>From £79</b>per night, book direct</span><a class="btn btn-hv" href="book.html">Book</a></div>
 <script>{

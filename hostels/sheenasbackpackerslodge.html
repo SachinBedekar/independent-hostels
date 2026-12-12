@@ -278,7 +278,15 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .fly.fly-fail .fly-stage::after,.fly.fly-nogl .fly-stage::after{content:"The 3D view could not load on this device. Open the location in Google Maps instead.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
 @media (max-width:700px){.fly-ctl .sep,.fly-hint{display:none}.fly-top{flex-direction:column}}
 </style>
-</head>
+<style>.ownsite{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center;background:var(--moss,#12261C);color:#fff;border-radius:3px;padding:18px 20px;margin:22px 0 6px;text-decoration:none}
+.ownsite img{width:120px;height:90px;object-fit:cover;border-radius:2px}
+.ownsite b{display:block;font:800 26px/1.05 "Big Shoulders Display",Impact,sans-serif}
+.ownsite small{display:block;color:#9DB8A4;font-size:14.5px;margin-top:4px}
+.ownsite .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.ownsite .go span{background:#fff;color:#0F1A14;font:800 18px/1 "Big Shoulders Display",Impact,sans-serif;padding:9px 28px 9px 12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.ownsite .go span.hv{background:#FF5B1F;color:#fff}
+.ownsite:hover{outline:3px solid #FF5B1F}
+@media (max-width:600px){.ownsite img{width:84px;height:64px}.ownsite b{font-size:22px}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar solid" id="bar">
@@ -303,7 +311,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 <div class="wrap" style="padding-top:22px"><ol class="crumbs" style="color:var(--ink-2)"><li><a style="color:var(--ink)" href="../index.html">Home</a></li><li><a style="color:var(--ink)" href="../scotland.html">Scotland</a></li><li><a style="color:var(--ink)" href="../scotland.html#west-coast-of-scotland-skye-and-the-hebrides">West coast of Scotland, Skye and the Hebrides</a></li><li aria-current="page">Sheenas Backpackers Lodge</li></ol>
 <div class="gal one"><img data-g src="../img/p/5e533926fb943a60.webp" data-big="../img/p/5e533926fb943a60.webp" alt="" fetchpriority=high></div>
 <div class="hh"><div>
-<h1>Sheenas Backpackers Lodge</h1><p class="strap">Found in Mallaig, Sheenas Backpacker’s Lodge is a cosy base for exploring the Inner Hebrides, the sands of Morar &amp; the peninsula of Knoydart.</p><div class="facts"><span><b>From £40</b> per night</span><span><b>8</b> beds</span><span>West coast of Scotland, Skye and the Hebrides</span></div>
+<h1>Sheenas Backpackers Lodge</h1><p class="strap">Found in Mallaig, Sheenas Backpacker’s Lodge is a cosy base for exploring the Inner Hebrides, the sands of Morar &amp; the peninsula of Knoydart.</p><div class="facts"><span><b>From £40</b> per night</span><span><b>8</b> beds</span><span>West coast of Scotland, Skye and the Hebrides</span></div><a class="ownsite" href="../stay/sheenasbackpackerslodge/index.html"><img src="../img/p/5e533926fb943a60-t.webp" alt=""><span><b>Visit the Sheenas Backpackers Lodge website</b><small>See the rooms, the location and what is around it, fly over the area in 3D, and book direct.</small></span><span class="go"><span>Rooms</span><span>Things to do nearby</span><span>3D flyover</span><span class="hv">Book direct</span></span></a>
 <ul class="subnav"><li><a href="#about">About</a></li><li><a href="#details">Details</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#location">Location</a></li><li><a href="#fly3d">Fly over in 3D</a></li><li><a href="#nearby">Nearby</a></li></ul>
 <section class="hsec" id="about"><h2>Hostel on the West Coast of Scotland in Mallaig</h2><div class="prose"><p>The Backpackers Lodge, the oldest original croft house in Mallaig, offers a homely base from which you can explore the Inner Hebrides, the famous white sands of Morar and the remote peninsula of Knoydart.</p><p>Mallaig is a working fishing village with all the excitement of the boats landing. You can see the seals playing in the harbour waiting for the boats, whale and dolphin watching trips are available from the harbour. The hostel provides excellent budget accommodation with two rooms each with six beds, full central heating and fully equipped kitchen/common room with free WiFi. All hot water and heating provided by renewable energy.</p><p>On site is the Tea Garden Café (open from 9am to 6pm March to November and 9am to 6.30pm June,July and August) serving quality meals, snacks, speciality coffee and home baking. See website for pictures of the restaurant and the beautiful countryside around.</p></div></section>
 <section class="hsec" id="details"><h2>Details</h2><dl class="dtl"><dt>Beds &amp; Rooms</dt><dd>8:  2x4</dd><dt>Open</dt><dd>All year. 9am-8pm</dd><dt>Price per night</dt><dd>From £40 pp. Please phone for price and availability</dd><dt>Booking</dt><dd>Telephone ahead for availability and bookings. No email booking.</dd><dt>Directions</dt><dd>From railway station turn right, hostel is two buildings along. Please phone for price and availability. Public Transport</dd></dl></section>
@@ -313,7 +321,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 
 </div>
 <aside class="side"><div class="panel"><h3>Book direct</h3><dl class="dl"><div><dt>Price</dt><dd>From £40 pp. Please phone for price and availability</dd></div><div><dt>Open</dt><dd>All year. 9am-8pm</dd></div></dl>
-<a class="btn btn-hv" href="../stay/sheenasbackpackerslodge/book.html" style="margin-top:18px">Check availability and book</a><a class="btn btn-ghost" style="color:#fff" href="../stay/sheenasbackpackerslodge/index.html">Visit their own website</a><a class="btn btn-ghost" style="color:#fff" href="tel:01687462764">Call 01687 462764</a>
+<a class="btn btn-hv" href="../stay/sheenasbackpackerslodge/book.html" style="margin-top:18px">Check availability and book</a><a class="btn btn-ghost" style="color:#fff" href="../stay/sheenasbackpackerslodge/index.html">Visit the hostel's website</a><a class="btn btn-ghost" style="color:#fff" href="tel:01687462764">Call 01687 462764</a>
 <p class="note" style="color:var(--sage);margin-top:12px">You book with the hostel itself. Independent Hostels never charges a booking fee or commission.</p></div></aside>
 </div>
 </div>

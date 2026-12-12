@@ -228,7 +228,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .more{display:flex;justify-content:center;margin-top:30px}
 @media (max-width:700px){.tools{position:static}.trow select{flex:1}}
 </style>
-</head>
+<style>.cardw{position:relative;display:flex;flex-direction:column}.cardw>.card{flex:1}.cw{position:absolute;top:12px;right:0;z-index:2;background:#FF5B1F;color:#fff;font:800 17px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;padding:9px 14px 9px 24px;text-decoration:none;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transition:padding .2s}.cw:hover,.cw:focus-visible{padding-left:30px;background:#e84a10}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar solid" id="bar">
@@ -295,7 +295,7 @@ function regions(){const rs=[...new Set(D.filter(h=>!c.value||h.c===c.value).map
 function run(){const t=q.value.trim().toLowerCase();
  const res=D.filter(h=>(!c.value||h.c===c.value)&&(!r.value||h.r===r.value)&&[...fl].every(f=>h.f.includes(f))&&(!t||(h.n+' '+h.r+' '+h.d).toLowerCase().includes(t)));
  n.textContent=res.length+(res.length===1?' place':' places');
- g.innerHTML=res.slice(0,lim).map(h=>`<a class="card" href="hostels/${h.s}.html"><div class="im">${h.t?`<img src="${esc(h.t)}" alt="" loading="lazy">`:''}</div><div class="bd"><span class="rg">${esc(h.r)}</span><h3>${esc(h.n)}</h3><p>${esc(h.d)}</p><div class="meta">${h.p?`<span>${esc(h.p)}</span>`:''}${h.b?`<span>${h.b} beds</span>`:''}</div></div></a>`).join('')||'<div class="empty">Nothing matches all of those. Try removing a filter or searching a wider area.</div>';
+ g.innerHTML=res.slice(0,lim).map(h=>`<div class="cardw"><a class="card" href="hostels/${h.s}.html"><div class="im">${h.t?`<img src="${esc(h.t)}" alt="" loading="lazy">`:''}</div><div class="bd"><span class="rg">${esc(h.r)}</span><h3>${esc(h.n)}</h3><p>${esc(h.d)}</p><div class="meta">${h.p?`<span>${esc(h.p)}</span>`:''}${h.b?`<span>${h.b} beds</span>`:''}</div></div></a><a class="cw" href="stay/${h.s}/index.html">Visit website</a></div>`).join('')||'<div class="empty">Nothing matches all of those. Try removing a filter or searching a wider area.</div>';
  mb.hidden=res.length<=lim;
  const u=new URLSearchParams();if(t)u.set('q',q.value.trim());if(c.value)u.set('c',c.value);if(fl.size)u.set('f',[...fl].join(','));history.replaceState(null,'',u.toString()?'?'+u:location.pathname)}
 q.addEventListener('input',()=>{lim=36;run()});c.addEventListener('change',()=>{r.value='';regions();lim=36;run()});r.addEventListener('change',()=>{lim=36;run()});

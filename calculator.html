@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What do Airbnb and Booking.com cost your hostel? | Independent Hostels</title>
+<meta name="description" content="A free calculator for hostels, bunkhouses and camping barns: see how much Airbnb and Booking.com fees cost you each year, and what you keep when guests book direct.">
+<meta property="og:title" content="What do Airbnb and Booking.com cost your hostel?">
+<meta property="og:description" content="Free calculator for hostels and bunkhouses. Per bed or whole-property hire.">
+<meta property="og:image" content="img/hero-cyclists.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#12261C;--fern:#2C5A3D;--sage:#9DB8A4;--bone:#F3F5F0;--ink:#0F1A14;--ink2:#4B5A51;--hivis:#FF5B1F;--sun:#F5C518;--line:#DCE3DC;--disp:"Big Shoulders Display",Impact,sans-serif;--text:"Familjen Grotesk",system-ui,sans-serif;--gut:clamp(18px,4vw,56px);--r:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--ink);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--hivis);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.top{background:var(--moss);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.top img{height:38px;filter:invert(1)}
+.top a.home{margin-right:auto}
+.top .find{background:#fff;color:var(--ink);font:800 18px var(--disp);text-decoration:none;padding:12px 28px 12px 14px;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+.head{background:var(--moss);color:#fff;padding:40px 0 56px}
+.head .kick{color:var(--sun);font-weight:700;margin-bottom:10px}
+h1{font:900 clamp(52px,7.4vw,112px)/.86 var(--disp);max-width:16ch}
+.head p{color:var(--sage);max-width:62ch;margin-top:16px;font-size:clamp(17px,1.4vw,20px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin:-28px auto 0;position:relative}
+.panel{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -30px rgba(18,38,28,.35)}
+h2{font:800 30px/1 var(--disp);margin-bottom:6px}
+.q{font-weight:700;margin:22px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid #C9D3CB;background:#fff;border-radius:var(--r);padding:10px 14px;font:700 15px var(--text);cursor:pointer;color:var(--ink);text-align:left}
+.seg button small{display:block;font-weight:500;font-size:13px;color:var(--ink2)}
+.seg button[aria-pressed=true]{border-color:var(--moss);background:var(--moss);color:#fff}.seg button[aria-pressed=true] small{color:var(--sage)}
+.sl{margin-top:18px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15.5px}
+.sl output{font:800 22px var(--disp);color:var(--fern)}
+.sl input[type=range]{width:100%;accent-color:var(--hivis);height:28px}
+.sl .hint{font-size:13px;color:var(--ink2)}
+.res{background:var(--moss);color:#fff;position:sticky;top:16px}
+.res .big{font:900 clamp(56px,6.4vw,92px)/.9 var(--disp);color:var(--sun);margin:8px 0 4px}
+.res .sub{color:var(--sage)}
+.rows{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:22px 0;padding-top:18px;border-top:1px solid rgba(157,184,164,.3)}
+.rows dd{text-align:right;font-weight:700}
+.rows .k{color:var(--sun)}
+.bars{margin:18px 0 6px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;background:var(--hivis);border-radius:2px;transition:width .4s}
+.bar.d i{background:var(--sun)}
+.note{font-size:13px;color:var(--ink2);margin-top:10px}.res .note{color:var(--sage)}
+.share{margin:28px auto 70px}
+.share .panel{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r);font:700 15px var(--text);border:0;cursor:pointer;text-decoration:none;background:var(--hivis);color:#fff}
+.btn.ln{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border:2px solid #C9D3CB;border-radius:var(--r);padding:10px;margin-top:10px;resize:vertical}
+.src{font-size:13px;color:var(--ink2);margin-top:14px}
+@media (max-width:860px){.grid,.share .panel{grid-template-columns:1fr}.res{position:static}.top .find{display:none}}
+body.embed .top,body.embed .head,body.embed .share{display:none}body.embed .grid{margin-top:0;padding-top:12px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="home" href="index.html" aria-label="Independent Hostels home"><img src="img/logo.svg" alt="Independent Hostels"></a><a class="find" href="hostels.html">Find a hostel</a></div></header>
+<section class="head"><div class="wrap"><p class="kick">For hostel, bunkhouse and camping barn owners</p><h1>What do Airbnb and Booking.com cost you?</h1>
+<p>Most owners never add it up. Pick how you let your place, move the sliders, and see how much goes to the booking sites each year, and what you'd keep if more guests booked with you direct.</p></div></section>
+<main class="wrap grid">
+<div class="panel">
+ <h2>Your place</h2>
+ <p class="q">How do you let it?</p>
+ <div class="seg" id="mode" role="group" aria-label="How you let your place">
+  <button type="button" data-m="whole" aria-pressed="true">Whole-property hire<small>One group books the lot</small></button>
+  <button type="button" data-m="bed" aria-pressed="false">By the bed or room<small>Dorm beds, private rooms</small></button>
+ </div>
+ <p class="q">Where do most of your bookings come from?</p>
+ <div class="seg" id="site" role="group" aria-label="Booking site">
+  <button type="button" data-p="15.5" data-n="Airbnb" aria-pressed="true">Airbnb<small>15.5% host fee</small></button>
+  <button type="button" data-p="15" data-n="Booking.com" aria-pressed="false">Booking.com<small>15% commission</small></button>
+  <button type="button" data-p="18" data-n="Booking.com Preferred" aria-pressed="false">Booking.com, Preferred<small>about 18%</small></button>
+  <button type="button" data-p="" data-n="your booking site" aria-pressed="false">Another site<small>set your own %</small></button>
+ </div>
+ <div id="whole">
+  <div class="sl"><label for="wRate">Price for the whole place, per night <output id="wRateO"></output></label><input type="range" id="wRate" min="100" max="3000" step="25" value="450"></div>
+  <div class="sl"><label for="wNights">Nights booked a year <output id="wNightsO"></output></label><input type="range" id="wNights" min="10" max="330" step="5" value="120"><span class="hint">A weekend is 2 nights. 30 weekends a year is 60 nights.</span></div>
+ </div>
+ <div id="bed" hidden>
+  <div class="sl"><label for="beds">Beds <output id="bedsO"></output></label><input type="range" id="beds" min="4" max="120" step="1" value="24"></div>
+  <div class="sl"><label for="bRate">Average price per bed, per night <output id="bRateO"></output></label><input type="range" id="bRate" min="10" max="80" step="1" value="30"></div>
+  <div class="sl"><label for="occ">Beds filled across the year <output id="occO"></output></label><input type="range" id="occ" min="10" max="90" step="1" value="45"></div>
+ </div>
+ <div class="sl"><label for="share">Share of bookings through the booking site <output id="shareO"></output></label><input type="range" id="share" min="0" max="100" step="5" value="60"></div>
+ <div class="sl"><label for="fee">Fee the site takes <output id="feeO"></output></label><input type="range" id="fee" min="3" max="25" step="0.5" value="15.5"></div>
+ <div class="sl"><label for="shift">Bookings you could move to direct <output id="shiftO"></output></label><input type="range" id="shift" min="0" max="100" step="5" value="30"><span class="hint">Repeat groups, returning families, local clubs and schools often book direct when it's easy.</span></div>
+</div>
+<aside class="panel res" aria-live="polite">
+ <h2 style="color:#fff">Each year</h2>
+ <p class="sub" id="lineFees"></p>
+ <div class="big" id="keep">£0</div>
+ <p class="sub" id="lineKeep"></p>
+ <div class="bars"><div class="bar"><span id="barL1">Booking site</span><i id="bar1"></i><b id="barV1"></b></div><div class="bar d"><span>Booking direct</span><i id="bar2"></i><b id="barV2"></b></div></div>
+ <dl class="rows">
+  <dt>Takings from all bookings</dt><dd id="rRev"></dd>
+  <dt>Paid to the booking site now</dt><dd id="rFees"></dd>
+  <dt>Card fees on the direct bookings you win</dt><dd id="rCard"></dd>
+  <dt class="k">Extra you keep</dt><dd class="k" id="rKeep"></dd>
+ </dl>
+ <p class="note">Direct bookings still have card fees: we allow 1.5% + 20p a payment, which is Stripe's standard price for UK cards. Your figures will vary. This is a guide, not financial advice.</p>
+</aside>
+</main>
+<section class="wrap share"><div class="panel">
+ <div><h2>Share it with other owners</h2><p class="note" style="font-size:15px">Send the link to members, or put the calculator on your own website.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="copyLink" type="button">Copy the link</button><a class="btn ln" href="join.html">Join Independent Hostels</a></div>
+ <p class="src">Fees as published in 2026: Airbnb's single host fee is 15.5% for most hosts, and Booking.com's standard UK commission is 15% (Preferred Partner adds about 3 points). Check your own statements for your exact rate.</p></div>
+ <div><h2>Put it on your website</h2><p class="note" style="font-size:15px">Paste this into any web page.</p>
+ <textarea id="embed" rows="4" readonly></textarea><button class="btn ln" id="copyEmbed" type="button" style="margin-top:8px">Copy the code</button></div>
+</div></section>
+<script>{
+const $=s=>document.querySelector(s);
+const Q=new URLSearchParams(location.search);if(Q.get('embed'))document.body.classList.add('embed');
+let mode='whole';
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);calc()})}
+seg('mode',b=>{mode=b.dataset.m;$('#whole').hidden=mode!=='whole';$('#bed').hidden=mode!=='bed';
+ if(mode==='whole'){$('#lineFees').dataset.u='bookings'}});
+let siteName='Airbnb';
+seg('site',b=>{siteName=b.dataset.n;if(b.dataset.p)$('#fee').value=b.dataset.p;else $('#fee').focus()});
+function calc(){
+ const share=+$('#share').value/100,fee=+$('#fee').value/100,shift=+$('#shift').value/100;
+ let rev,avg;
+ if(mode==='whole'){const r=+$('#wRate').value,n=+$('#wNights').value;rev=r*n;const stay=2;avg=r*stay;
+  $('#wRateO').value=gbp(r);$('#wNightsO').value=n;}
+ else{const b=+$('#beds').value,r=+$('#bRate').value,o=+$('#occ').value/100;rev=b*r*o*365;avg=r*2*3;
+  $('#bedsO').value=b;$('#bRateO').value=gbp(r);$('#occO').value=Math.round(o*100)+'%';}
+ $('#shareO').value=Math.round(share*100)+'%';$('#feeO').value=(+$('#fee').value).toString()+'%';$('#shiftO').value=Math.round(shift*100)+'%';
+ const siteRev=rev*share,fees=siteRev*fee,moved=siteRev*shift,saved=moved*fee;
+ const nPay=Math.max(1,Math.round(moved/Math.max(avg,1))),card=moved*.015+nPay*.2,keep=Math.max(0,saved-card);
+ $('#lineFees').textContent=`You pay about ${gbp(fees)} a year in fees to ${siteName}.`;
+ $('#keep').textContent=gbp(keep);
+ $('#lineKeep').textContent=`more in your pocket if ${Math.round(shift*100)}% of those bookings came to you direct.`;
+ $('#rRev').textContent=gbp(rev);$('#rFees').textContent=gbp(fees);$('#rCard').textContent=gbp(card);$('#rKeep').textContent=gbp(keep);
+ const mx=Math.max(fees,1);$('#barL1').textContent=siteName;$('#bar1').style.width='100%';$('#barV1').textContent=gbp(fees);
+ const after=fees-saved+card;$('#bar2').style.width=Math.max(2,after/mx*100)+'%';$('#barV2').textContent=gbp(after);
+ document.querySelector('.bar.d span').textContent='After the move';
+}
+document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',calc));calc();
+const url=location.href.split('?')[0];
+$('#embed').value=`<iframe src="${url}?embed=1" title="What do Airbnb and Booking.com cost your hostel?" style="width:100%;height:1100px;border:0" loading="lazy"></iframe>`;
+const cp=(t,b)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy'});setTimeout(()=>b.textContent=b.id==='copyLink'?'Copy the link':'Copy the code',2000)};
+$('#copyLink').onclick=e=>cp(url,e.target);$('#copyEmbed').onclick=e=>cp($('#embed').value,e.target);
+}</script>
+</body></html>

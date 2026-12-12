@@ -35,13 +35,18 @@ main img:not([src$=".svg"]):not([src$=".png"]){filter:var(--litf,none);transitio
 .skyfx .skybase{position:absolute;inset:0;background:#9cc3ff}
 .skyfx canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:0;transition:opacity .8s}
 .skyfx.on canvas{opacity:1}
-.skybreak{position:relative;background:transparent!important;height:clamp(320px,58vh,600px);display:flex;align-items:center;color:var(--sky-ink,#fff);overflow:hidden}
-.skybreak .wrap{position:relative;z-index:2;width:100%;margin-top:-6vh}
-.skybreak time{display:block;font:900 clamp(84px,13vw,210px)/.8 var(--disp);letter-spacing:-.01em;text-shadow:var(--sky-shadow,none)}
-.skybreak p{font:600 clamp(16px,1.3vw,19px) var(--text);margin-top:14px;text-shadow:var(--sky-shadow,none)}
-.skybreak p b{color:var(--hivis);font-weight:700}
-.skybreak svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:42%;z-index:1}
-.skybreak .r1{fill:var(--rg1,#6f8f9c)}.skybreak .r2{fill:var(--rg2,#45695a)}.skybreak .r3{fill:var(--rg3,#2c5a3d)}.skybreak .r4{fill:var(--next,#F3F5F0)}
+.skybreak{position:relative;background:transparent!important;height:clamp(420px,82vh,860px);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.skybreak .sb-3d{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s ease}
+.skybreak.sb-ready .sb-3d{opacity:1}
+.skybreak .sb-3d canvas{display:block;width:100%;height:100%}
+.skybreak::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--prev,transparent) 0%,transparent 5%,transparent 70%,rgba(8,14,10,.22) 90%,var(--next,#F3F5F0) 100%)}
+.skybreak::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 18% 50%,rgba(8,14,10,.34),transparent 60%)}
+.skybreak .wrap{position:relative;z-index:2;width:100%}
+.skybreak time{display:block;font:900 clamp(84px,13vw,210px)/.8 var(--disp);letter-spacing:-.01em;text-shadow:0 4px 50px rgba(0,0,0,.35)}
+.skybreak p{font:600 clamp(16px,1.3vw,19px) var(--text);margin-top:14px;text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.skybreak p b{color:#fff;font-weight:800}
+.sb-cap{position:absolute;right:var(--gut);bottom:calc(-1 * clamp(130px,26vh,270px));font:600 13px var(--text);opacity:.85;text-shadow:0 1px 10px rgba(0,0,0,.6);display:flex;gap:8px;align-items:center}
+.sb-cap::before{content:"";width:22px;height:2px;background:var(--hivis)}
 .skyfx.nogl .skybase{background:linear-gradient(180deg,#3f74bd,#bcd4ec)}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%}
@@ -245,9 +250,9 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
   </div>
 </section>
 
-<section class="skybreak" data-time="7" data-label="Sunrise" aria-label="Sunrise, 07:00">
-  <div class="wrap"><time>07:00</time><p><b>Sunrise.</b> The kettle's on in a bunkhouse at the foot of the hill.</p></div>
-  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 150 L120 104 L210 128 L330 60 L420 96 L520 40 L640 110 L760 78 L880 120 L1000 52 L1120 98 L1240 70 L1360 112 L1440 90 V300 H0Z"/><path class="r2" d="M0 200 C120 170 220 150 340 176 S560 130 700 168 S960 200 1100 160 S1340 140 1440 176 V300 H0Z"/><path class="r3" d="M0 246 C200 226 360 236 520 222 S860 250 1040 232 S1320 220 1440 238 V300 H0Z"/><path class="r4" d="M0 286 C240 280 520 292 760 284 S1200 278 1440 288 V300 H0Z"/></svg>
+<section class="skybreak" data-time="7" data-lat="53.124" data-lon="-4.03" data-view="95" data-elev="3.5" data-side="-38" data-alt="55" data-tilt="55" data-label="Sunrise" aria-label="Sunrise, 07:00">
+  <div class="sb-3d" aria-hidden="true"></div>
+  <div class="wrap"><time>07:00</time><p><b>Sunrise.</b> The kettle's on in a bunkhouse at the foot of the hill.</p><small class="sb-cap">Llyn Ogwen and the Glyderau, Eryri</small></div>
 </section>
 <!-- ================= LIVE MAP ================= -->
 <style>
@@ -534,9 +539,9 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
   </div>
 </section>
 
-<section class="skybreak" data-time="11.5" data-label="Midday" aria-label="Midday, 11:30">
-  <div class="wrap"><time>11:30</time><p><b>Midday.</b> Packed lunch on a summit cairn, the valley laid out below.</p></div>
-  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 132 L110 150 L230 92 L330 118 L440 48 L420 96 L520 40 L640 110 L760 78 L880 120 L1000 52 L1120 98 L1240 70 L1360 112 L1440 90 V300 H0Z"/><path class="r2" d="M0 186 C160 200 220 150 340 176 S560 130 700 168 S960 200 1100 160 S1340 140 1440 176 V300 H0Z"/><path class="r3" d="M0 246 C200 226 360 236 520 222 S860 250 1040 232 S1320 220 1440 238 V300 H0Z"/><path class="r4" d="M0 286 C240 280 520 292 760 284 S1200 278 1440 288 V300 H0Z"/></svg>
+<section class="skybreak" data-time="11.5" data-lat="54.46" data-lon="-3.27" data-view="45" data-elev="44" data-side="25" data-alt="70" data-tilt="90" data-sun="behind" data-label="Midday" aria-label="Midday, 11:30">
+  <div class="sb-3d" aria-hidden="true"></div>
+  <div class="wrap"><time>11:30</time><p><b>Midday.</b> Packed lunch on a summit cairn, the valley laid out below.</p><small class="sb-cap">Wast Water and Great Gable, Lake District</small></div>
 </section>
 <!-- ================= PLACES TO VISIT + BOOKING (shared) ================= -->
 <style>
@@ -903,9 +908,9 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 </section>
 
 <!-- ================= NEWS ================= -->
-<section class="skybreak" data-time="19.5" data-label="Golden hour" aria-label="Golden hour, 19:30">
-  <div class="wrap"><time>19:30</time><p><b>Golden hour.</b> Boots off, the light going amber on the fells.</p></div>
-  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 150 L120 104 L210 128 L330 60 L420 96 L520 40 L640 110 L760 78 L880 120 L1000 52 L1120 98 L1240 70 L1360 112 L1440 90 V300 H0Z"/><path class="r2" d="M0 200 C120 170 220 150 340 176 S560 130 700 168 S960 200 1100 160 S1340 140 1440 176 V300 H0Z"/><path class="r3" d="M0 246 C200 226 360 236 520 222 S860 250 1040 232 S1320 220 1440 238 V300 H0Z"/><path class="r4" d="M0 286 C240 280 520 292 760 284 S1200 278 1440 288 V300 H0Z"/></svg>
+<section class="skybreak" data-time="19.5" data-lat="56.665" data-lon="-5.03" data-view="285" data-elev="6" data-side="42" data-alt="60" data-tilt="60" data-label="Golden hour" aria-label="Golden hour, 19:30">
+  <div class="sb-3d" aria-hidden="true"></div>
+  <div class="wrap"><time>19:30</time><p><b>Golden hour.</b> Boots off, the light going amber on the fells.</p><small class="sb-cap">Glen Coe, Highlands</small></div>
 </section>
 <style>
 .newsec{background:#E9EDE6;padding:clamp(80px,10vw,140px) 0}
@@ -945,9 +950,9 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 </section>
 
 <!-- ================= FOLLOW ================= -->
-<section class="skybreak" data-time="20.25" data-label="Sunset" aria-label="Sunset, 20:15">
-  <div class="wrap"><time>20:15</time><p><b>Sunset.</b> Everyone out on the step to watch it go down.</p></div>
-  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 132 L110 150 L230 92 L330 118 L440 48 L420 96 L520 40 L640 110 L760 78 L880 120 L1000 52 L1120 98 L1240 70 L1360 112 L1440 90 V300 H0Z"/><path class="r2" d="M0 186 C160 200 220 150 340 176 S560 130 700 168 S960 200 1100 160 S1340 140 1440 176 V300 H0Z"/><path class="r3" d="M0 246 C200 226 360 236 520 222 S860 250 1040 232 S1320 220 1440 238 V300 H0Z"/><path class="r4" d="M0 286 C240 280 520 292 760 284 S1200 278 1440 288 V300 H0Z"/></svg>
+<section class="skybreak" data-time="20.25" data-lat="51.885" data-lon="-5.235" data-view="262" data-elev="0.8" data-side="-10" data-alt="45" data-tilt="45" data-label="Sunset" aria-label="Sunset, 20:15">
+  <div class="sb-3d" aria-hidden="true"></div>
+  <div class="wrap"><time>20:15</time><p><b>Sunset.</b> Everyone out on the step to watch it go down.</p><small class="sb-cap">St Davids Head, Pembrokeshire</small></div>
 </section>
 <style>
 .follow{padding:clamp(80px,10vw,130px) 0;background:var(--bone)}
@@ -986,9 +991,9 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 </section>
 
 <!-- ================= GUIDE ================= -->
-<section class="skybreak" data-time="21" data-label="Blue hour" aria-label="Blue hour, 21:00">
-  <div class="wrap"><time>21:00</time><p><b>Blue hour.</b> Lamps on in the windows, the first stars over the ridge.</p></div>
-  <svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 150 L120 104 L210 128 L330 60 L420 96 L520 40 L640 110 L760 78 L880 120 L1000 52 L1120 98 L1240 70 L1360 112 L1440 90 V300 H0Z"/><path class="r2" d="M0 200 C120 170 220 150 340 176 S560 130 700 168 S960 200 1100 160 S1340 140 1440 176 V300 H0Z"/><path class="r3" d="M0 246 C200 226 360 236 520 222 S860 250 1040 232 S1320 220 1440 238 V300 H0Z"/><path class="r4" d="M0 286 C240 280 520 292 760 284 S1200 278 1440 288 V300 H0Z"/></svg>
+<section class="skybreak" data-time="21" data-lat="57.135" data-lon="-3.68" data-view="315" data-elev="-4" data-side="30" data-alt="70" data-tilt="60" data-label="Blue hour" aria-label="Blue hour, 21:00">
+  <div class="sb-3d" aria-hidden="true"></div>
+  <div class="wrap"><time>21:00</time><p><b>Blue hour.</b> Lamps on in the windows, the first stars over the ridge.</p><small class="sb-cap">Loch Morlich, Cairngorms</small></div>
 </section>
 <style>
 .guide{background:var(--hivis);color:#fff;overflow:hidden}

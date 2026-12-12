@@ -123,75 +123,22 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
 @media (max-width:820px){.menu{grid-template-columns:1fr}.menu figure{display:none}.menu .big a small{display:none}.menu .big a{font-size:clamp(44px,13vw,64px)}}
 </style>
 <style>
-:root{
-  --moss:#12261C; --moss-2:#1B3828; --fern:#2C5A3D; --sage:#9DB8A4;
-  --bone:#F3F5F0; --ink:#0F1A14; --ink-2:#4B5A51; --hivis:#FF5B1F; --sun:#F5C518; --sky:#9CC3FF; --blue:#25408F;
-  --disp:"Big Shoulders Display",Impact,sans-serif; --text:"Familjen Grotesk",system-ui,sans-serif;
-  --gut:clamp(18px,4vw,56px); --max:1360px; --r:3px;
-}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-html{background:#0B170F}
-body{background:transparent;color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
-main > section,footer{background-color:var(--bone)}
-main img:not([src$=".svg"]):not([src$=".png"]){filter:var(--litf,none);transition:filter .5s}
-.skyfx{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.skyfx .skybase{position:absolute;inset:0;background:#9cc3ff}
-.skyfx canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:0;transition:opacity .8s}
-.skyfx.on canvas{opacity:1}
-.skybreak{position:relative;background:transparent!important;height:clamp(320px,58vh,600px);display:flex;align-items:center;color:var(--sky-ink,#fff);overflow:hidden}
-.skybreak .wrap{position:relative;z-index:2;width:100%;margin-top:-6vh}
-.skybreak time{display:block;font:900 clamp(84px,13vw,210px)/.8 var(--disp);letter-spacing:-.01em;text-shadow:var(--sky-shadow,none)}
-.skybreak p{font:600 clamp(16px,1.3vw,19px) var(--text);margin-top:14px;text-shadow:var(--sky-shadow,none)}
-.skybreak p b{color:var(--hivis);font-weight:700}
-.skybreak svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:42%;z-index:1}
-.skybreak .r1{fill:var(--rg1,#6f8f9c)}.skybreak .r2{fill:var(--rg2,#45695a)}.skybreak .r3{fill:var(--rg3,#2c5a3d)}.skybreak .r4{fill:var(--next,#F3F5F0)}
-.skyfx.nogl .skybase{background:linear-gradient(180deg,#3f74bd,#bcd4ec)}
-body.lock{overflow:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--hivis);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--hivis);color:#fff;padding:10px 14px;z-index:200}
-.skip:focus{left:8px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1 var(--text);padding:16px 22px;border-radius:var(--r);border:0;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
-.btn-hv{background:var(--hivis);color:#fff}
-.btn-hv:hover{background:#ff7a45}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:var(--fern)}
-.btn-ghost{box-shadow:inset 0 0 0 2px currentColor;background:transparent}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
-.lede{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:46ch}
-/* day to night: section time stamps */
-.stamp{display:flex;align-items:center;gap:12px;font:600 14.5px var(--text);margin:0 0 18px;opacity:.9}
-.stamp time{font:800 24px/1 var(--disp);color:var(--hivis);letter-spacing:.02em}
-.stamp::after{content:"";width:56px;height:2px;background:currentColor;opacity:.3}
-/* social icons */
-.soc{display:inline-flex;align-items:center;gap:10px}
-.soc svg{flex:none;opacity:.9}
-.soc-i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r);background:rgba(255,255,255,.08);color:#fff;transition:background .15s,transform .15s;--icon-bg:#1B3828}
-.soc-i:hover{background:var(--hivis);transform:translateY(-2px);--icon-bg:var(--hivis)}
-.soc-i svg{width:20px;height:20px}
-/* scroll clock */
-.clock{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:12px;background:var(--moss);color:#fff;padding:10px 14px 10px 10px;border-radius:var(--r);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
-.clock svg{width:58px;height:32px;overflow:visible;display:block}
-.clock b{display:block;font:800 28px/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.clock small{display:block;font-size:12px;color:var(--sage);margin-top:3px;white-space:nowrap}
-@media (max-width:640px){.clock{right:10px;bottom:64px;padding:7px 10px 7px 8px}.clock b{font-size:21px}.clock svg{width:40px;height:22px}}
-/* mobile: clock and booking share one bottom bar so nothing floats over content */
-@media (max-width:640px){
-  body{padding-bottom:58px}
-  body .clock{left:0;right:auto;bottom:0;width:50%;height:58px;border-radius:0;box-shadow:none;padding:8px 12px;border-top:1px solid #2B4A39}
-  body .clock svg{width:36px;height:20px}
-  body .xbook-fab{left:auto;right:0;bottom:0;width:50%;height:58px;border-radius:0;box-shadow:none;font-size:16px}
-}
-.lock .clock,.lock .xbook-fab{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+footer{background:#0B170F;color:var(--sage);padding:40px 0 32px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.foot h4{color:#fff;font-size:15px;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.foot .soc svg{color:#fff}
+.foot li .soc{--icon-bg:#0B170F}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--hivis)}
+.phone{font:900 clamp(44px,5vw,70px)/.9 var(--disp);color:#fff;text-decoration:none}
+.foot p{font-size:15px;margin-top:10px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid #2B4A39;font-size:13.5px}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot{grid-template-columns:1fr}}
 </style>
 <style>
+body{background:var(--bone)}
 .bar{background:var(--moss)}
 main{display:block;padding-top:78px}
 .ph{background:var(--moss);color:var(--bone);position:relative;overflow:hidden}
@@ -298,6 +245,32 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .newsrow small{color:var(--ink-2)}
 @media (max-width:980px){.hh{grid-template-columns:1fr}.side{position:static}.locmap{grid-template-columns:1fr}.dtl{grid-template-columns:1fr;gap:4px}.dtl dd{margin-bottom:12px}}
 @media (max-width:640px){.gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.gal img{aspect-ratio:16/10;height:auto}.gal img:not(:first-child){display:none}.gal img:first-child{grid-row:auto}}
+
+.fly{position:relative;background:#0B170F;color:#fff;overflow:hidden}
+.fly-stage{position:relative;height:min(84vh,820px);min-height:460px}
+.fly-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.fly-stage canvas:active{cursor:grabbing}
+.fly-top{position:absolute;left:0;right:0;top:0;z-index:2;padding:clamp(20px,3vw,36px) var(--gut);display:flex;justify-content:space-between;gap:20px;align-items:flex-start;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,10,.55),transparent)}
+.fly-top > *{pointer-events:auto}
+.fly-cap .sign{margin-bottom:12px}
+.fly-cap b{display:block;font:900 clamp(40px,5.4vw,88px)/.86 var(--disp);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.fly-cap .w{display:block;font-weight:600;margin-top:8px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.fly-cap a{display:inline-block;margin-top:14px}
+.fly-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px var(--gut) 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(0deg,rgba(8,14,10,.65),transparent)}
+.fly-ctl button{border:0;cursor:pointer;font:600 14px var(--text);padding:10px 14px;min-height:42px;border-radius:var(--r);background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.fly-ctl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.fly-ctl .sep{width:1px;height:26px;background:rgba(255,255,255,.3);margin:0 6px}
+.fly-places{display:flex;flex-wrap:wrap;gap:8px}
+.fly-places button[aria-pressed=true]{background:var(--hivis);color:#fff}
+.fly-src{position:absolute;right:var(--gut);bottom:8px;z-index:3;font-size:11px;color:rgba(255,255,255,.65)}
+.fly-load{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:600}
+.fly-load[hidden]{display:none}
+.fly-load div{width:min(320px,70%);text-align:center}
+.fly-load em{display:block;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:12px;overflow:hidden}
+.fly-load i{display:block;height:100%;width:0;background:var(--hivis);transition:width .2s}
+.fly-hint{font-size:13px;color:rgba(255,255,255,.75);margin-left:auto}
+.fly.fly-fail .fly-stage::after,.fly.fly-nogl .fly-stage::after{content:"The 3D view could not load on this device. Open the location in Google Maps instead.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+@media (max-width:700px){.fly-ctl .sep,.fly-hint{display:none}.fly-top{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -325,7 +298,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 <div class="gal"><img data-g src="../img/p/d6fec438c017ea0c.webp" data-big="../img/p/d6fec438c017ea0c.webp" alt="Shepherds Villa in Coniston outside shot of a large granite townhouse against a blue sky" fetchpriority=high><img data-g src="../img/p/49f3e3cfc81102ee-t.webp" data-big="../img/p/49f3e3cfc81102ee.webp" alt="twin bedroom in Shepherds Villa in Coniston" loading=lazy><img data-g src="../img/p/cc5ba7c146d1c11c-t.webp" data-big="../img/p/cc5ba7c146d1c11c.webp" alt="dining room in Shepherds Villa in Coniston" loading=lazy></div><div class="galmore"><img data-g src="../img/p/7f8010c9cc266bce-t.webp" data-big="../img/p/7f8010c9cc266bce.webp" alt="kitchen in Shepherds Villa in Coniston" loading="lazy"><img data-g src="../img/p/576989e3146eafc8-t.webp" data-big="../img/p/576989e3146eafc8.webp" alt="lounge in Shepherds Villa in Coniston" loading="lazy"></div>
 <div class="hh"><div>
 <h1>Shepherds Villa</h1><p class="strap">Shepherds Villa in Coniston offers, spacious communal areas, a well-equipped kitchen and dining for 24. Book individual rooms or the whole property. Ideally located on the Cumbria Way for exploring the Lake District.</p><div class="facts"><span><b>From £700</b> per night</span><span><b>24</b> beds</span><span>Lake District</span></div>
-<ul class="subnav"><li><a href="#about">About</a></li><li><a href="#details">Details</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#location">Location</a></li><li><a href='#news'>News</a></li><li><a href="#nearby">Nearby</a></li></ul>
+<ul class="subnav"><li><a href="#about">About</a></li><li><a href="#details">Details</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#location">Location</a></li><li><a href='#news'>News</a></li><li><a href="#fly3d">Fly over in 3D</a></li><li><a href="#nearby">Nearby</a></li></ul>
 <section class="hsec" id="about"><h2>About</h2><div class="prose"><p>Set in the picturesque village of Coniston, in the heart of the Lake District, Shepherds Villa is at the foot of the Old Man of Coniston and close to the shores of Coniston Water. With stunning walks, boating, swimming and spectacular scenery on the doorstep.</p><p>Situated right on the Cumbria Way and handy for the Lakeland Way and Mountain Bike Coast to Coast Route. There is plenty to explore, while the village itself offers shops, pubs and restaurants within easy walking distance.</p><p>Shepherds Villa is a traditional Victorian house arranged over four floors, with ample private parking and a mature front garden. The entire house is available for exclusive self-catering stays, and on other dates you can book a private room and share the kitchen and living areas with other guests in a traditional hostel arrangement.</p><p>There is a well-equipped kitchen, a dining room seating up to 24, two spacious living rooms (one with an open fire and the other with a piano), and a games room with a pool table.</p><p>There are 9 bedrooms, some with en-suite facilities. Three of the rooms are ideal for families, with double beds and additional single beds or bunks. There is also a triple room, two twin rooms and two double rooms, offering flexible sleeping arrangements, along with plenty of modern, well-equipped bathrooms.</p><p>Shepherds Villa is a really good venue for Cumbrian outdoor holidays, with all the outdoor activities on your doorstep, while the house is spacious and comfortable enough to retreat to when the bad weather hits.</p></div><p style="margin-top:14px"><b>On or near:</b> <a href="../routes/lakeland-way.html">Lakeland Way</a>, <a href="../routes/cumbria-way-hostels-and-bunkhouses.html">Cumbria Way</a></p></section>
 <section class="hsec" id="details"><h2>Details</h2><dl class="dtl"><dt>Beds &amp; Rooms</dt><dd>24: 2x2, 3 x dbl, 1x3, 1x3 (db+sgl) 1x4 (db + twin), 1x4 (db + bunks)</dd><dt>Open</dt><dd>All year</dd><dt>Price per night</dt><dd>Exclusive use: £700.  Please enquire for room rates.</dd><dt>Booking</dt><dd>See availablity online and enquire to book.</dd><dt>Directions</dt><dd>On the junction of Tilberthwaite Avenue and Hawkshead Old Road.  Well situated on The Cumbria Way Public Transport</dd></dl></section>
 <section class="hsec" id="facilities"><h2>Facilities</h2><ul class="chips"><li>Private rooms</li><li>Family rooms</li><li>Bedding provided</li><li>Fully heated</li><li>Meals available locally</li><li>Self catering facilities</li><li>Showers</li><li>WiFi</li></ul></section>
@@ -337,6 +310,16 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
 <a class="btn btn-hv" href="https://independenthostels.co.uk/members/shepherdsvilla/book-online" rel="noopener" style="margin-top:18px">Check availability and book</a><a class="btn btn-ghost" style="color:#fff" href="tel:07490184966">Call 07490 184966</a>
 <p class="note" style="color:var(--sage);margin-top:12px">You book with the hostel itself. Independent Hostels never charges a booking fee or commission.</p></div></aside>
 </div>
+</div>
+<section class="hsec" id="fly3d" style="padding-top:60px"><div class="fly" data-lat="54.369783778408866" data-lon="-3.071079586506871" data-name="Shepherds Villa" data-where="Lake District" data-href="../hostels/shepherdsvilla.html" data-mood="golden" data-pins="[]">
+  <div class="fly-stage" role="img" aria-label="3D flyover of the landscape around Shepherds Villa. Drag to look around.">
+    <div class="fly-load" hidden><div>Building the landscape<em><i></i></em></div></div>
+  </div>
+  <div class="fly-top"><div class="fly-cap"><span class="sign">Fly over in 3D</span><b>Shepherds Villa</b><span class="w">Lake District</span></div></div>
+  <div class="fly-ctl"><button type="button" data-mood="sunrise" aria-pressed="false">Sunrise</button><button type="button" data-mood="midday" aria-pressed="false">Midday</button><button type="button" data-mood="golden" aria-pressed="true">Golden hour</button><button type="button" data-mood="dusk" aria-pressed="false">Dusk</button><span class="sep"></span><button type="button" data-fly="cinema" aria-pressed="true">Replay flyover</button><span class="fly-hint">Drag to look around, scroll to zoom</span></div>
+  <p class="fly-src">Terrain: AWS Open Data (Mapzen, OS Terrain 50). Imagery: Esri, Maxar, Earthstar Geographics.</p>
+</div></section>
+<div class="wrap">
 <section class="hsec" id="nearby" style="padding-bottom:90px"><h2>Nearby places to stay</h2><div class="near"><a class="card" href="../hostels/elterwaterhostel.html"><div class="im"><img src="../img/p/1312b4f6fb8231ec-t.webp" alt="" loading="lazy"></div><div class="bd"><span class="rg">Lake District</span><h3>Elterwater Hostel</h3><p class="rg" style="color:var(--ink-2)">7 km away</p><p>Found in Elterwater in Langdale valley, Elterwater Hostel is near Ambleside, ideal for enjoying Langdale Pikes, Bowfell &amp; Scafell.</p><div class="meta"><span>From £25</span><span>38 beds</span></div></div></a><a class="card" href="../hostels/highwallabarrowcampingbarn.html"><div class="im"><img src="../img/p/a3e304e32ba68fc4-t.webp" alt="" loading="lazy"></div><div class="bd"><span class="rg">Lake District</span><h3>High Wallabarrow Camping Barn</h3><p class="rg" style="color:var(--ink-2)">9 km away</p><p>Set in the Duddon Valley in the Lake District, High Wallabarrow Camping Barn is 17th Century Lakeland farmhouse is ideal for a…</p><div class="meta"><span>From £15</span><span>10 beds</span></div></div></a><a class="card" href="../hostels/rookhowbunkbarn.html"><div class="im"><img src="../img/p/a33f778a1dd5852b-t.webp" alt="" loading="lazy"></div><div class="bd"><span class="rg">Lake District</span><h3>Rookhow Bunkbarn</h3><p class="rg" style="color:var(--ink-2)">9 km away</p><p>Found in the Rusland Valley, Rookhow is a cosy hostel close to Coniston, Windermere &amp; Grizedale Forest in the Lake District.</p><div class="meta"><span>From £430</span><span>30 beds</span></div></div></a><a class="card" href="../hostels/greatlangdalebunkhouse.html"><div class="im"><img src="../img/p/6cc0e46f4dda1ee6-t.webp" alt="" loading="lazy"></div><div class="bd"><span class="rg">Lake District</span><h3>Great Langdale Bunkhouse</h3><p class="rg" style="color:var(--ink-2)">9 km away</p><p>Located in the Langdale Valley, Great Langdale Bunkhouse is a great place to stay as it is set in some of the finest scenery in…</p><div class="meta"><span>From £20.50</span><span>18 beds</span></div></div></a></div></section>
 </div>
 <div class="lb" hidden><img alt=""><p></p><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous photo">‹</button><button class="nx" aria-label="Next photo">›</button></div>
@@ -377,6 +360,6 @@ S.forEach((s,i)=>s.addEventListener('click',()=>show(i)));
 L.querySelector('.x').onclick=()=>L.hidden=true;L.querySelector('.pv').onclick=()=>show(k-1);L.querySelector('.nx').onclick=()=>show(k+1);
 addEventListener('keydown',e=>{if(L.hidden)return;if(e.key==='Escape')L.hidden=true;if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 L.addEventListener('click',e=>{if(e.target===L)L.hidden=true});}
-</script>
+</script><script src="../js/fly.js" defer></script>
 </body>
 </html>

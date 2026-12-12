@@ -186,7 +186,7 @@ dl.kv{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}dl.kv dt{font-w
 <div class="net"><div class="wrap"><a class="back" href="../../hostels/homesteadandcheesehouses.html"><img src="../../img/logo.svg" alt="">Back to Independent Hostels</a><span class="orig"><a href="https://independenthostels.co.uk/members/homesteadandcheesehouses/" rel="noopener">View the original listing on independenthostels.co.uk</a></span></div></div>
 <header class="bar fixed"><div class="wrap"><a class="brand" href="index.html">Homestead and Cheesehouse</a><nav aria-label="Main"><a href="index.html">The hostel</a><a href="rooms.html">Rooms and rates</a><a href="explore.html">Explore in 3D</a></nav>
 <a class="call" href="tel:01433651298">01433 651298</a><a class="btn btn-hv" href="book.html">Book direct</a></div></header>
-<main><section class="page-h"><div class="wrap"><h1>Book direct</h1><p class="lead">No booking fees. Pay a small deposit now and the rest on arrival.</p></div></section>
+<main><section class="page-h"><div class="wrap"><h1>Book direct</h1><p class="lead">No booking fees. Pay a 25% deposit by bank transfer or card, and the rest on arrival.</p></div></section>
 <section class="sec tint"><div class="wrap"><div class="bk"><div class="panel">
 <div class="step" data-step="1">
  <div class="seg" role="group" aria-label="Type of stay"><button type="button" data-mode="beds" aria-pressed="true">Beds and rooms</button><button type="button" data-mode="whole" aria-pressed="false">Whole hostel</button></div>
@@ -200,13 +200,18 @@ dl.kv{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}dl.kv dt{font-w
  <label class="fld" style="margin-bottom:14px">Anything we should know?<textarea id="bM" rows="3" placeholder="Arrival time, dietary needs, kit storage"></textarea></label>
  <div style="display:flex;gap:10px"><button class="btn btn-ln" type="button" id="bBack"><span>Back</span></button><button class="btn btn-hv" type="button" id="b2" style="flex:1">Continue to payment</button></div>
 </div>
+<style>.pay{display:grid;gap:10px;margin-top:14px}.po{display:flex;gap:12px;align-items:flex-start;border:2px solid #C9D3CB;border-radius:var(--r);padding:14px;cursor:pointer}.po:has(input:checked){border-color:var(--hivis);background:#FFF6F1}.po input{accent-color:var(--hivis);width:20px;height:20px;margin-top:2px;flex:none}.po b{font:800 22px/1 var(--disp);display:block}.po small{display:block;color:var(--ink2);font-size:14px;margin-top:4px}.nx{margin:14px 0 0 20px;display:grid;gap:8px}.mail{margin-top:16px;font-size:14px}.mail summary{cursor:pointer;font-weight:700;color:var(--fern)}.mail pre{white-space:pre-wrap;background:#F3F5F0;border-radius:var(--r);padding:12px;margin-top:8px;font:13px/1.5 ui-monospace,monospace}</style>
 <div class="step" data-step="3" hidden>
- <h3>Pay your deposit</h3><p class="note" style="font-size:15px;margin-top:8px">You'll pay on a secure Stripe page. Your money goes straight to Homestead and Cheesehouse.</p>
- <button class="btn btn-hv" type="button" id="b3" style="width:100%;margin-top:16px">Pay deposit securely</button>
- <div class="stripe">Payments by <b>stripe</b>: card, Apple Pay, Google Pay</div>
- <p class="demo"><b>Preview.</b> This shows how booking would work. Nothing is booked or charged, and no card details are taken on this page.</p>
+ <h3>How would you like to pay the deposit?</h3>
+ <div class="pay" role="radiogroup" aria-label="Payment method">
+  <label class="po"><input type="radio" name="pm" value="bank" checked><span><b>Bank transfer</b><small>No fees for you or the hostel. Homestead and Cheesehouse emails you their bank details and a payment reference.</small></span></label>
+  <label class="po"><input type="radio" name="pm" value="card"><span><b>Pay by card</b><small>Pay securely on Stripe's payment page: card, Apple Pay or Google Pay. The money goes straight to Homestead and Cheesehouse.</small></span></label>
+ </div>
+ <button class="btn btn-hv" type="button" id="b3" style="width:100%;margin-top:16px">Send booking request</button>
+ <div class="stripe" id="stripeNote" hidden>Payments by <b>stripe</b>. Card details are entered on Stripe's page, never on this website.</div>
 </div>
-<div class="step" data-step="4" hidden><div class="ok" id="bOk"></div><p class="note" style="margin-top:12px">In the live version, the hostel gets the booking and deposit straight away, and you get a confirmation email.</p></div>
+<div class="step" data-step="4" hidden><div class="ok" id="bOk"></div><div id="bNext"></div>
+ <details class="mail"><summary>What Homestead and Cheesehouse receives by email</summary><pre id="bMail"></pre></details></div>
 </div>
 <aside class="panel sum" aria-live="polite"><h3>Your stay</h3><dl id="bSum"></dl><p class="note" id="bNote"></p></aside></div></div></section></main>
 <footer class="foot"><div class="wrap">
@@ -233,7 +238,7 @@ const tabs=[...document.querySelectorAll('.tabs a')];if(tabs.length){const io2=n
  tabs.forEach(a=>{const t=document.querySelector(a.hash);if(t)io2.observe(t)})}
 const L=document.querySelector('.lb');if(L){const I=L.querySelector('img');document.querySelectorAll('[data-big]').forEach(x=>x.onclick=()=>{I.src=x.dataset.big;I.alt=x.alt;L.hidden=false});L.onclick=e=>{if(e.target!==I)L.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')L.hidden=true})}
 const qb=document.querySelector('.qb');if(qb){const d=new Date();d.setDate(d.getDate()+14);qb.querySelector('input[type=date]').value=d.toISOString().slice(0,10)}
-}</script><script>{const C={"pp": 25.0, "wh": 260.0, "beds": 26, "groupsOnly": false, "name": "Homestead and Cheesehouse", "tel": "01433 651298"};const $=s=>document.querySelector(s);const Q=new URLSearchParams(location.search);let mode=C.groupsOnly?'whole':(Q.get('mode')||'beds');
+}</script><script>{const C={"pp": 25.0, "wh": 260.0, "beds": 26, "groupsOnly": false, "name": "Homestead and Cheesehouse", "tel": "01433 651298", "link": null};const $=s=>document.querySelector(s);const Q=new URLSearchParams(location.search);let mode=C.groupsOnly?'whole':(Q.get('mode')||'beds');
 const d=new Date();d.setDate(d.getDate()+14);$('#bIn').value=Q.get('in')||d.toISOString().slice(0,10);$('#bN').value=Q.get('n')||'2';if(Q.get('g'))$('#bG').value=Q.get('g');
 document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}});
 const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
@@ -243,12 +248,32 @@ function calc(){const n=+$('#bN').value,g=+$('#bG').value||1,ar=new Date($('#bIn
  else{rows.unshift(['Stay','Beds and rooms']);if(C.pp){tot=C.pp*g*n;rows.push(['From',gbp(C.pp)+' per person a night'])}else note='The hostel will confirm the price for your dates.'}
  let h=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
  if(tot){h+=`<dt class="tot">Estimated total</dt><dd class="tot">${gbp(tot)}</dd><dt>Deposit today (25%)</dt><dd>${gbp(tot*.25)}</dd>`;note=note||'Final price confirmed by the hostel. Balance paid on arrival.'}
- $('#bSum').innerHTML=h;$('#bNote').textContent=note}
+ $('#bSum').innerHTML=h;$('#bNote').textContent=note;window._dep=tot?tot*.25:null}
 ['#bIn','#bN','#bG'].forEach(s=>$(s).addEventListener('input',calc));calc();
 const go=n=>document.querySelectorAll('.step').forEach(s=>s.hidden=+s.dataset.step!==n);
 $('#b1').onclick=()=>{if(!$('#bIn').value)return $('#bIn').focus();go(2)};$('#bBack').onclick=()=>go(1);
 $('#b2').onclick=()=>{for(const s of ['#bF','#bL','#bE']){if(!$(s).value){$(s).focus();return}}go(3)};
-$('#b3').onclick=()=>{const ref='IH-'+Math.random().toString(36).slice(2,8).toUpperCase();$('#bOk').textContent=`Request received, ${$('#bF').value}. Reference ${ref}. ${C.name} will be in touch to confirm${C.tel?' (or call '+C.tel+')':''}.`;go(4)};}</script>
+document.querySelectorAll('[name=pm]').forEach(r=>r.onchange=()=>{const c=r.value==='card'&&r.checked;$('#b3').textContent=c?'Continue to secure payment':'Send booking request';$('#stripeNote').hidden=!c});
+$('#b3').onclick=()=>{const ref='IH-'+Math.random().toString(36).slice(2,8).toUpperCase(),pm=document.querySelector('[name=pm]:checked').value,nm=$('#bF').value,dep=window._dep;
+ const amt=dep?gbp(dep):'the deposit';
+ $('#bMail').textContent=`To: ${C.name}
+Subject: New booking request from your website (${ref})
+
+Name: ${nm} ${$('#bL').value}
+Email: ${$('#bE').value}
+Phone: ${$('#bP').value||'-'}
+Stay: ${mode==='whole'?'Whole hostel':'Beds and rooms'}
+Arrive: ${$('#bIn').value}, ${$('#bN').value} nights, ${$('#bG').value} guests, dogs: ${$('#bD').value}
+Deposit: ${amt}
+Paying by: ${pm==='bank'?'Bank transfer':'Card (Stripe payment link)'}
+Message: ${$('#bM').value||'-'}`;
+ if(pm==='bank'){$('#bOk').textContent=`Thanks, ${nm}. Your booking request ${ref} has been sent to ${C.name}.`;
+  $('#bNext').innerHTML=`<ol class="nx"><li>${C.name} checks availability and emails you their bank details within 24 hours.</li><li>Pay ${amt} by bank transfer, using <b>${ref}</b> as the reference.</li><li>Once it arrives, your booking is confirmed. The rest is paid on arrival.</li></ol><p class="demo"><b>Preview.</b> No request has been sent and nothing has been charged.</p>`;go(4)}
+ else if(C.link){const u=C.link+(C.link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent($('#bE').value)+'&client_reference_id='+ref;
+  $('#bOk').textContent=`Thanks, ${nm}. Opening the secure Stripe payment page for ${amt}.`;$('#bNext').innerHTML=`<p style="margin-top:12px"><a class="btn btn-hv" href="${u}" rel="noopener">Pay ${amt} on Stripe</a></p><p class="note">If the page doesn't open, use the button above. Your reference is <b>${ref}</b>.</p>`;go(4);location.href=u}
+ else{$('#bOk').textContent=`Thanks, ${nm}. Your booking request ${ref} is ready to pay.`;
+  $('#bNext').innerHTML=`<p style="margin-top:14px"><a class="btn btn-hv" href="#" onclick="return false" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Pay ${amt} on Stripe</a></p><p class="demo"><b>Preview.</b> In the live website this button opens ${C.name}'s own Stripe payment link, with your email and reference filled in. Nothing is charged here.</p>`;go(4)}};
+}</script>
 <style>.fc-tab{position:fixed;right:0;top:50%;z-index:57;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;background:#F5C518;color:#0F1A14;border:0;cursor:pointer;
 font:800 17px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.04em;padding:16px 10px 26px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0);border-radius:0 3px 3px 0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .fc-tab:hover,.fc-tab:focus-visible{background:#FF5B1F;color:#fff}

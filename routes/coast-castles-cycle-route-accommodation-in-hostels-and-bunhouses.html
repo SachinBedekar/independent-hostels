@@ -105,6 +105,9 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
 .open .bar-links,.open .btn-hv{opacity:0;pointer-events:none}
 .bar-links,.bar .btn-hv{transition:opacity .3s}
 @media (max-width:980px){.bar-links,.bar .btn-hv{display:none}.burger{margin-left:auto}}
+.bar .find{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;background:#fff;color:var(--ink);font:800 19px/1 var(--disp);letter-spacing:.02em;text-decoration:none;padding:0 30px 0 14px;height:48px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);transition:background .2s,color .2s}.bar .find:hover,.bar .find:focus-visible{background:var(--sun)}.bar .find svg{width:17px;height:17px}
+@media (max-width:980px){.bar .find{display:inline-flex!important;height:40px;font-size:16px;padding:0 24px 0 10px;margin-left:auto}.bar .find+.btn-hv+.burger,.bar .find~.burger{margin-left:6px}}
+
 </style>
 <style>
 .menu{position:fixed;inset:0;z-index:55;background:var(--moss);color:var(--bone);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s .7s}
@@ -222,6 +225,7 @@ button.chip[aria-pressed=true]{background:var(--ink);color:#fff}
   <div class="wrap">
     <a class="logo" href="../index.html" aria-label="Independent Hostels UK, home"><img src="../img/logo.svg" alt="Independent Hostels UK" width="150" height="38"></a>
     <ul class="bar-links"><li><a href="../hostels.html">Find a hostel</a></li><li><a href="../routes.html" aria-current=page>Routes</a></li><li><a href="../group-hire.html">Group hire</a></li><li><a href="../news.html">News</a></li></ul>
+    <a class="find" href="../hostels.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Find a hostel</a>
     <a class="btn btn-hv" href="../guide.html">Buy the 2027 guide</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span id="burgerTxt">Menu</span><i aria-hidden="true"></i></button>
   </div>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the area | Murray Library Hostel</title><meta name="description" content="Walks, routes and the landscape around Murray Library Hostel."><meta name="theme-color" content="#205d8c">
+<meta property="og:title" content="Explore the area | Murray Library Hostel"><meta property="og:description" content="Walks, routes and the landscape around Murray Library Hostel."><meta property="og:image" content="https://media.independenthostels.co.uk/wp-content/uploads/2024/10/02155535/exterior1-1866x1080.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Familjen+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#2C5A3D;--ink:#14201A;--ink2:#4a5650;--paper:#FAF8F4;--line:#E4E0D8;--disp:"Fraunces",Georgia,serif;--text:"Familjen Grotesk",system-ui,sans-serif;--r:6px;--gut:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.net{background:var(--ink);color:#d9dfd9;font-size:13px}
+.net .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+.net a{color:#fff;text-decoration:none;font-weight:600}
+.top{position:sticky;top:0;z-index:30;background:rgba(250,248,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{font:600 24px/1 var(--disp);text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:22px}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px}
+.top nav a[aria-current]{color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);font:700 15px var(--text);text-decoration:none;border:0;cursor:pointer}
+.btn-ac{background:var(--ac);color:#fff}
+.btn-ln{box-shadow:inset 0 0 0 1.5px currentColor;background:none}
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px);width:100%}
+.hero .eyebrow{font-weight:600;font-size:15px;opacity:.9}
+.hero h1{font:500 clamp(48px,7.6vw,118px)/.92 var(--disp);letter-spacing:-.02em;margin:10px 0 16px;max-width:14ch}
+.hero p{max-width:56ch;font-size:clamp(17px,1.4vw,20px)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero .btn-ln{color:#fff}
+.facts{background:#fff;border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:22px 18px 22px 0}
+.facts b{display:block;font:500 28px/1.1 var(--disp)}
+.facts span{font-size:14px;color:var(--ink2)}
+.sec{padding:clamp(60px,8vw,110px) 0}
+.sec.tint{background:#F1EEE7}
+h2{font:500 clamp(34px,4.4vw,60px)/1 var(--disp);letter-spacing:-.015em;margin-bottom:18px}
+h3{font:600 24px/1.15 var(--disp)}
+.lead{font-size:clamp(18px,1.4vw,21px);max-width:60ch;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+.prose p{margin-bottom:1em;max-width:62ch}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.room{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px}
+.room .k{font-size:13px;font-weight:700;color:var(--ac)}
+.room .n{font-size:14px;color:var(--ink2)}
+.room.whole{background:var(--ac);color:#fff;border-color:var(--ac)}
+.room.whole .k,.room.whole .n{color:rgba(255,255,255,.85)}
+.room .btn{margin-top:auto;align-self:flex-start}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:20px}
+.fgrid h3{font-size:19px;margin-bottom:10px}
+.fgrid ul{list-style:none;display:grid;gap:6px}
+.fgrid li{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.fgrid li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac);flex:none;transform:translateY(-2px)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:8px;margin-top:24px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);cursor:zoom-in}
+.gal img:nth-child(1){grid-column:span 4;grid-row:span 2}.gal img:nth-child(2){grid-column:span 2;grid-row:span 2}
+.gal img:nth-child(n+3){grid-column:span 2}
+.quote{font:400 clamp(26px,2.8vw,38px)/1.2 var(--disp);font-style:italic;max-width:30ch}
+.newsl{display:grid;gap:12px}
+.newsl a{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;text-decoration:none}
+.newsl img{width:120px;height:80px;object-fit:cover;border-radius:4px}
+.newsl b{font:600 19px/1.2 var(--disp);display:block}
+.newsl small{color:var(--ink2)}
+.foot{background:var(--ink);color:#d9dfd9;padding:56px 0 28px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+.foot h4{font:600 20px var(--disp);color:#fff;margin-bottom:12px}
+.foot a{color:#fff}
+.foot .net-badge{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);padding:14px;border-radius:var(--r);text-decoration:none;margin-top:10px}
+.foot .net-badge img{width:44px;height:44px}
+.foot .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none}
+.tabs{position:sticky;top:70px;z-index:25;background:#fff;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{white-space:nowrap;padding:14px 14px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink2)}
+.tabs a:hover{color:var(--ac)}
+.badges{background:var(--ac);color:#fff}
+.badges .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:14px;padding-bottom:14px;font-weight:600;font-size:14.5px}
+.badges span::before{content:"✓";margin-right:8px;opacity:.8}
+.sights{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:22px;list-style:none}
+.sights li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sights b{font:600 18px/1.2 var(--disp);display:block}.sights small{color:var(--ink2);text-transform:capitalize}
+.sights .km{font:500 26px var(--disp);color:var(--ac);white-space:nowrap}
+.contact-form{display:grid;gap:12px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,12,10,.94);display:grid;place-items:center;padding:20px}.lb[hidden]{display:none}
+.lb img{max-width:min(1600px,96vw);max-height:86vh;border-radius:4px}.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.seg{display:inline-flex;background:#EEEAE2;border-radius:var(--r);padding:4px;gap:4px;margin-bottom:20px}
+.seg button{border:0;background:none;padding:10px 16px;border-radius:4px;font:700 14.5px var(--text);cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fld{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.fld input,.fld select,.fld textarea{font:500 16px var(--text);padding:12px 14px;border:1.5px solid #D7D1C6;border-radius:var(--r);background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:16px 0}
+.sum dd{text-align:right;font-weight:600}
+.sum .tot{border-top:1px solid var(--line);padding-top:12px;font:600 22px var(--disp)}
+.note{font-size:13px;color:var(--ink2)}
+.step[hidden]{display:none}
+.ok{background:#EAF3EC;border-radius:var(--r);padding:16px;font-weight:600}
+.stripe{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);margin-top:12px}
+.stripe b{font:800 15px var(--text);color:#635BFF;letter-spacing:-.02em}
+.demo{background:#FFF4D6;border:1px solid #F0D58A;border-radius:var(--r);padding:12px 14px;font-size:14px;margin-top:14px}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+.explore-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none}
+.explore-grid img{width:100%;aspect-ratio:390/226;object-fit:cover}
+.explore-grid span{display:block;padding:12px 14px;font:600 18px/1.2 var(--disp)}
+@media (max-width:900px){.top nav{display:none}.facts .wrap{grid-template-columns:1fr 1fr}.two,.bk{grid-template-columns:1fr}.foot .wrap{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px}.gal img:nth-child(n){grid-column:span 1;grid-row:span 1}.gal img:first-child{grid-column:span 2;grid-row:span 2}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;align-items:center}
+ .mbar span{flex:1;font-size:14px}.mbar b{display:block;font:600 18px var(--disp)}body{padding-bottom:70px}.row{grid-template-columns:1fr}}
+:root{--ac:#205d8c}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hostel", "name": "Murray Library Hostel", "description": "Delightful seaside hostel in the pretty fishing village of Anstruther on the east coast of Scotland", "telephone": "01333 311123", "address": "Murray Library Hostel, 7 Shore Street, Anstruther, Fife, KY10 3EA", "geo": {"@type": "GeoCoordinates", "latitude": 56.222922, "longitude": -2.700796}, "priceRange": "From £499", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Mixed dormitories", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Private rooms", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Family rooms", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bedding provided", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Fully heated", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Meals available locally", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Self catering facilities", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bike/equipment store (lockable)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Showers", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Clothes washing facilities", "value": true}, {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Best Price Guarantee", "value": true}]}</script>
+</head><body>
+<div class="net"><div class="wrap"><span>A member of <a href="../../index.html">Independent Hostels</a>, the UK's largest hostel network</span><span>Book direct. No booking fees.</span></div></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Murray Library Hostel</a><nav aria-label="Main"><a href="index.html">Home</a><a href="rooms.html">Rooms and rates</a><a href="explore.html" aria-current=page>Explore the area</a></nav>
+<a class="btn btn-ln" href="tel:01333311123" style="min-height:42px">Call</a><a class="btn btn-ac" href="book.html" style="min-height:42px">Book direct</a></div></header>
+<main><section class="sec" style="padding-bottom:30px"><div class="wrap"><h1 style="font:500 clamp(44px,6vw,88px)/.95 var(--disp);letter-spacing:-.02em">Explore the area</h1><p class="lead" style="margin-top:14px">See the landscape around Murray Library Hostel in 3D, then plan your days out.</p></div></section>
+<section style="background:#0B170F"><div class="fly" data-lat="56.222922" data-lon="-2.700796" data-name="Murray Library Hostel" data-where="Scottish Borders, Glasgow, Edinburgh and South Scotland" data-href="../../hostels/murraylibraryhostel.html" data-mood="golden" data-pins="[]">
+  <div class="fly-stage" role="img" aria-label="3D flyover of the landscape around Murray Library Hostel. Drag to look around.">
+    <div class="fly-load" hidden><div>Building the landscape<em><i></i></em></div></div>
+  </div>
+  <div class="fly-top"><div class="fly-cap"><span class="sign">Fly over in 3D</span><b>Murray Library Hostel</b><span class="w">Scottish Borders, Glasgow, Edinburgh and South Scotland</span></div></div>
+  <div class="fly-ctl"><button type="button" data-mood="sunrise" aria-pressed="false">Sunrise</button><button type="button" data-mood="midday" aria-pressed="false">Midday</button><button type="button" data-mood="golden" aria-pressed="true">Golden hour</button><button type="button" data-mood="dusk" aria-pressed="false">Dusk</button><span class="sep"></span><button type="button" data-fly="cinema" aria-pressed="true">Replay flyover</button><span class="fly-hint">Drag to look around, scroll to zoom</span></div>
+  <p class="fly-src">Terrain: AWS Open Data (Mapzen, OS Terrain 50). Imagery: Esri, Maxar, Earthstar Geographics.</p>
+</div></section>
+
+<section class="sec tint"><div class="wrap two"><div><h2>Getting here</h2><p class="lead">From Edinburgh: follow the A90, then A92 and A915 following the road sign to Anstruther/East Neuk. From St Andrews: drive south on the B9131, (15 mins drive). Public Transport</p></div><div><iframe title="Map of the area" src="https://maps.google.com/maps?q=56.222922,-2.700796&z=11&output=embed" style="width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r)" loading="lazy"></iframe></div></div></section></main>
+<footer class="foot"><div class="wrap">
+<div><h4>Murray Library Hostel</h4><p>Murray Library Hostel, 7 Shore Street, Anstruther, Fife, KY10 3EA</p><p style="margin-top:8px"><a href="tel:01333311123">01333 311123</a></p></div>
+<div><h4>Plan your stay</h4><p><a href="rooms.html">Rooms and rates</a><br><a href="explore.html">Explore the area</a><br><a href="book.html">Book direct</a></p></div>
+<div><h4>Part of a network</h4><a class="net-badge" href="../../hostels/murraylibraryhostel.html"><img src="../../img/logo.svg" alt="" style="filter:invert(1)"><span>Listed in the Independent Hostel Guide 2027. See us on independenthostels.co.uk</span></a></div>
+<div class="legal"><span>&copy; 2026 Murray Library Hostel</span><span>Website by the Independent Hostels network</span></div>
+</div></footer>
+<div class="mbar"><span><b>From £499</b>per night</span><a class="btn btn-ac" href="book.html">Book direct</a></div>
+<style>
+.fly{position:relative;background:#0B170F;color:#fff;overflow:hidden}
+.fly-stage{position:relative;height:min(84vh,820px);min-height:460px}
+.fly-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.fly-stage canvas:active{cursor:grabbing}
+.fly-top{position:absolute;left:0;right:0;top:0;z-index:2;padding:clamp(20px,3vw,36px) var(--gut);display:flex;justify-content:space-between;gap:20px;align-items:flex-start;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,10,.55),transparent)}
+.fly-top > *{pointer-events:auto}
+.fly-cap .sign{margin-bottom:12px}
+.fly-cap b{display:block;font:900 clamp(40px,5.4vw,88px)/.86 var(--disp);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.fly-cap .w{display:block;font-weight:600;margin-top:8px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.fly-cap a{display:inline-block;margin-top:14px}
+.fly-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px var(--gut) 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(0deg,rgba(8,14,10,.65),transparent)}
+.fly-ctl button{border:0;cursor:pointer;font:600 14px var(--text);padding:10px 14px;min-height:42px;border-radius:var(--r);background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.fly-ctl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.fly-ctl .sep{width:1px;height:26px;background:rgba(255,255,255,.3);margin:0 6px}
+.fly-places{display:flex;flex-wrap:wrap;gap:8px}
+.fly-places button[aria-pressed=true]{background:var(--hivis);color:#fff}
+.fly-src{position:absolute;right:var(--gut);bottom:8px;z-index:3;font-size:11px;color:rgba(255,255,255,.65)}
+.fly-load{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-weight:600}
+.fly-load[hidden]{display:none}
+.fly-load div{width:min(320px,70%);text-align:center}
+.fly-load em{display:block;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:12px;overflow:hidden}
+.fly-load i{display:block;height:100%;width:0;background:var(--hivis);transition:width .2s}
+.fly-hint{font-size:13px;color:rgba(255,255,255,.75);margin-left:auto}
+.fly.fly-fail .fly-stage::after,.fly.fly-nogl .fly-stage::after{content:"The 3D view could not load on this device. Open the location in Google Maps instead.";position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+@media (max-width:700px){.fly-ctl .sep,.fly-hint{display:none}.fly-top{flex-direction:column}}
+</style><script src="../../js/fly.js" defer></script>
+</body></html>

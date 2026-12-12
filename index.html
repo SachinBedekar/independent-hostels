@@ -36,6 +36,7 @@ main img:not([src$=".svg"]):not([src$=".png"]){filter:var(--litf,none);transitio
 .skyfx canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:0;transition:opacity .8s}
 .skyfx.on canvas{opacity:1}
 .skybreak{position:relative;background:transparent!important;height:clamp(420px,82vh,860px);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.skybreak .sb-poster{position:absolute;inset:0;z-index:0;background:#2a3330 center/cover no-repeat}
 .skybreak .sb-3d{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.6s ease}
 .skybreak.sb-ready .sb-3d{opacity:1}
 .skybreak .sb-3d canvas{display:block;width:100%;height:100%}
@@ -251,6 +252,7 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
 </section>
 
 <section class="skybreak" data-time="7" data-lat="53.124" data-lon="-4.03" data-view="95" data-elev="3.5" data-side="-38" data-alt="55" data-tilt="55" data-label="Sunrise" aria-label="Sunrise, 07:00">
+  <div class="sb-poster" aria-hidden="true" style="background-image:url(img/scenes/7.webp)"></div>
   <div class="sb-3d" aria-hidden="true"></div>
   <div class="wrap"><time>07:00</time><p><b>Sunrise.</b> The kettle's on in a bunkhouse at the foot of the hill.</p><small class="sb-cap">Llyn Ogwen and the Glyderau, Eryri</small></div>
 </section>
@@ -540,6 +542,7 @@ h2{font:800 clamp(52px,7.4vw,118px)/.88 var(--disp);letter-spacing:-.01em;text-w
 </section>
 
 <section class="skybreak" data-time="11.5" data-lat="54.46" data-lon="-3.27" data-view="45" data-elev="44" data-side="25" data-alt="70" data-tilt="90" data-sun="behind" data-label="Midday" aria-label="Midday, 11:30">
+  <div class="sb-poster" aria-hidden="true" style="background-image:url(img/scenes/11.5.webp)"></div>
   <div class="sb-3d" aria-hidden="true"></div>
   <div class="wrap"><time>11:30</time><p><b>Midday.</b> Packed lunch on a summit cairn, the valley laid out below.</p><small class="sb-cap">Wast Water and Great Gable, Lake District</small></div>
 </section>
@@ -909,6 +912,7 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 
 <!-- ================= NEWS ================= -->
 <section class="skybreak" data-time="19.5" data-lat="56.665" data-lon="-5.03" data-view="285" data-elev="6" data-side="42" data-alt="60" data-tilt="60" data-label="Golden hour" aria-label="Golden hour, 19:30">
+  <div class="sb-poster" aria-hidden="true" style="background-image:url(img/scenes/19.5.webp)"></div>
   <div class="sb-3d" aria-hidden="true"></div>
   <div class="wrap"><time>19:30</time><p><b>Golden hour.</b> Boots off, the light going amber on the fells.</p><small class="sb-cap">Glen Coe, Highlands</small></div>
 </section>
@@ -951,6 +955,7 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 
 <!-- ================= FOLLOW ================= -->
 <section class="skybreak" data-time="20.25" data-lat="51.885" data-lon="-5.235" data-view="262" data-elev="0.8" data-side="-10" data-alt="45" data-tilt="45" data-label="Sunset" aria-label="Sunset, 20:15">
+  <div class="sb-poster" aria-hidden="true" style="background-image:url(img/scenes/20.25.webp)"></div>
   <div class="sb-3d" aria-hidden="true"></div>
   <div class="wrap"><time>20:15</time><p><b>Sunset.</b> Everyone out on the step to watch it go down.</p><small class="sb-cap">St Davids Head, Pembrokeshire</small></div>
 </section>
@@ -992,6 +997,7 @@ back.addEventListener('click',()=>{if(step>0){step--;render()}});
 
 <!-- ================= GUIDE ================= -->
 <section class="skybreak" data-time="21" data-lat="57.135" data-lon="-3.68" data-view="315" data-elev="-4" data-side="30" data-alt="70" data-tilt="60" data-label="Blue hour" aria-label="Blue hour, 21:00">
+  <div class="sb-poster" aria-hidden="true" style="background-image:url(img/scenes/21.webp)"></div>
   <div class="sb-3d" aria-hidden="true"></div>
   <div class="wrap"><time>21:00</time><p><b>Blue hour.</b> Lamps on in the windows, the first stars over the ridge.</p><small class="sb-cap">Loch Morlich, Cairngorms</small></div>
 </section>
